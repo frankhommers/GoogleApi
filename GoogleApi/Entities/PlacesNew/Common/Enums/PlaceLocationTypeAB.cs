@@ -1,4 +1,7 @@
-﻿using System.Runtime.Serialization;
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace GoogleApi.Entities.PlacesNew.Common.Enums;
 
@@ -7,3113 +10,3256 @@ namespace GoogleApi.Entities.PlacesNew.Common.Enums;
 /// https://developers.google.com/maps/documentation/places/web-service/place-types#table-a
 /// https://developers.google.com/maps/documentation/places/web-service/place-types#table-b
 /// </summary>
-public enum PlaceLocationTypeAb
+[JsonConverter(typeof(PlaceLocationTypeAbJsonConverter))]
+public readonly struct PlaceLocationTypeAb : IEquatable<PlaceLocationTypeAb>
 {
+    private readonly string value;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PlaceLocationTypeAb"/> struct.
+    /// </summary>
+    /// <param name="value">The Google Places type string value (e.g. "hotel").</param>
+    public PlaceLocationTypeAb(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            throw new ArgumentException("Place location type value cannot be null or whitespace.", nameof(value));
+
+        this.value = value.Trim();
+    }
+
+    /// <summary>
+    /// The underlying Google Places API string value.
+    /// </summary>
+    public string Value => this.value ?? string.Empty;
+
     /// <summary>
     /// Car Dealer.
     /// </summary>
-    [EnumMember(Value = "car_dealer")]
-    CarDealer,
+    public static PlaceLocationTypeAb CarDealer { get; } = new("car_dealer");
 
     /// <summary>
     /// Car Rental.
     /// </summary>
-    [EnumMember(Value = "car_rental")]
-    CarRental,
+    public static PlaceLocationTypeAb CarRental { get; } = new("car_rental");
 
     /// <summary>
     /// Car Repair.
     /// </summary>
-    [EnumMember(Value = "car_repair")]
-    CarRepair,
+    public static PlaceLocationTypeAb CarRepair { get; } = new("car_repair");
 
     /// <summary>
     /// Car Wash.
     /// </summary>
-    [EnumMember(Value = "car_wash")]
-    CarWash,
+    public static PlaceLocationTypeAb CarWash { get; } = new("car_wash");
 
     /// <summary>
     /// Electric Vehicle Charging Station.
     /// </summary>
-    [EnumMember(Value = "electric_vehicle_charging_station")]
-    ElectricVehicleChargingStation,
+    public static PlaceLocationTypeAb ElectricVehicleChargingStation { get; } = new("electric_vehicle_charging_station");
 
     /// <summary>
     /// Gas Station.
     /// </summary>
-    [EnumMember(Value = "gas_station")]
-    GasStation,
+    public static PlaceLocationTypeAb GasStation { get; } = new("gas_station");
 
     /// <summary>
     /// Parking.
     /// </summary>
-    [EnumMember(Value = "parking")]
-    Parking,
+    public static PlaceLocationTypeAb Parking { get; } = new("parking");
 
     /// <summary>
     /// Rest Stop.
     /// </summary>
-    [EnumMember(Value = "rest_stop")]
-    RestStop,
+    public static PlaceLocationTypeAb RestStop { get; } = new("rest_stop");
 
     /// <summary>
     /// Corporate Office.
     /// </summary>
-    [EnumMember(Value = "corporate_office")]
-    CorporateOffice,
+    public static PlaceLocationTypeAb CorporateOffice { get; } = new("corporate_office");
 
     /// <summary>
     /// Farm.
     /// </summary>
-    [EnumMember(Value = "farm")]
-    Farm,
+    public static PlaceLocationTypeAb Farm { get; } = new("farm");
 
     /// <summary>
     /// Ranch.
     /// </summary>
-    [EnumMember(Value = "ranch")]
-    Ranch,
+    public static PlaceLocationTypeAb Ranch { get; } = new("ranch");
 
     /// <summary>
     /// Art Gallery.
     /// </summary>
-    [EnumMember(Value = "art_gallery")]
-    ArtGallery,
+    public static PlaceLocationTypeAb ArtGallery { get; } = new("art_gallery");
 
     /// <summary>
     /// Art Studio.
     /// </summary>
-    [EnumMember(Value = "art_studio")]
-    ArtStudio,
+    public static PlaceLocationTypeAb ArtStudio { get; } = new("art_studio");
 
     /// <summary>
     /// Auditorium.
     /// </summary>
-    [EnumMember(Value = "auditorium")]
-    Auditorium,
+    public static PlaceLocationTypeAb Auditorium { get; } = new("auditorium");
 
     /// <summary>
     /// Cultural Landmark.
     /// </summary>
-    [EnumMember(Value = "cultural_landmark")]
-    CulturalLandmark,
+    public static PlaceLocationTypeAb CulturalLandmark { get; } = new("cultural_landmark");
 
     /// <summary>
     /// Historical Place.
     /// </summary>
-    [EnumMember(Value = "historical_place")]
-    HistoricalPlace,
+    public static PlaceLocationTypeAb HistoricalPlace { get; } = new("historical_place");
 
     /// <summary>
     /// Monument.
     /// </summary>
-    [EnumMember(Value = "monument")]
-    Monument,
+    public static PlaceLocationTypeAb Monument { get; } = new("monument");
 
     /// <summary>
     /// Museum.
     /// </summary>
-    [EnumMember(Value = "museum")]
-    Museum,
+    public static PlaceLocationTypeAb Museum { get; } = new("museum");
 
     /// <summary>
     /// Performing Arts Theater.
     /// </summary>
-    [EnumMember(Value = "performing_arts_theater")]
-    PerformingArtsTheater,
+    public static PlaceLocationTypeAb PerformingArtsTheater { get; } = new("performing_arts_theater");
 
     /// <summary>
     /// Sculpture.
     /// </summary>
-    [EnumMember(Value = "sculpture")]
-    Sculpture,
+    public static PlaceLocationTypeAb Sculpture { get; } = new("sculpture");
 
     /// <summary>
     /// Library.
     /// </summary>
-    [EnumMember(Value = "library")]
-    Library,
+    public static PlaceLocationTypeAb Library { get; } = new("library");
 
     /// <summary>
     /// Preschool.
     /// </summary>
-    [EnumMember(Value = "preschool")]
-    Preschool,
+    public static PlaceLocationTypeAb Preschool { get; } = new("preschool");
 
     /// <summary>
     /// Primary School.
     /// </summary>
-    [EnumMember(Value = "primary_school")]
-    PrimarySchool,
+    public static PlaceLocationTypeAb PrimarySchool { get; } = new("primary_school");
 
     /// <summary>
     /// School.
     /// </summary>
-    [EnumMember(Value = "school")]
-    School,
+    public static PlaceLocationTypeAb School { get; } = new("school");
 
     /// <summary>
     /// Secondary School.
     /// </summary>
-    [EnumMember(Value = "secondary_school")]
-    SecondarySchool,
+    public static PlaceLocationTypeAb SecondarySchool { get; } = new("secondary_school");
 
     /// <summary>
     /// University.
     /// </summary>
-    [EnumMember(Value = "university")]
-    University,
+    public static PlaceLocationTypeAb University { get; } = new("university");
 
     /// <summary>
     /// Adventure Sports Center.
     /// </summary>
-    [EnumMember(Value = "adventure_sports_center")]
-    AdventureSportsCenter,
+    public static PlaceLocationTypeAb AdventureSportsCenter { get; } = new("adventure_sports_center");
 
     /// <summary>
     /// Amphitheatre.
     /// </summary>
-    [EnumMember(Value = "amphitheatre")]
-    Amphitheatre,
+    public static PlaceLocationTypeAb Amphitheatre { get; } = new("amphitheatre");
 
     /// <summary>
     /// Amusement Center.
     /// </summary>
-    [EnumMember(Value = "amusement_center")]
-    AmusementCenter,
+    public static PlaceLocationTypeAb AmusementCenter { get; } = new("amusement_center");
 
     /// <summary>
     /// Amusement Park.
     /// </summary>
-    [EnumMember(Value = "amusement_park")]
-    AmusementPark,
+    public static PlaceLocationTypeAb AmusementPark { get; } = new("amusement_park");
 
     /// <summary>
     /// Aquarium.
     /// </summary>
-    [EnumMember(Value = "aquarium")]
-    Aquarium,
+    public static PlaceLocationTypeAb Aquarium { get; } = new("aquarium");
 
     /// <summary>
     /// Banquet Hall.
     /// </summary>
-    [EnumMember(Value = "banquet_hall")]
-    BanquetHall,
+    public static PlaceLocationTypeAb BanquetHall { get; } = new("banquet_hall");
 
     /// <summary>
     /// Barbecue Area.
     /// </summary>
-    [EnumMember(Value = "barbecue_area")]
-    BarbecueArea,
+    public static PlaceLocationTypeAb BarbecueArea { get; } = new("barbecue_area");
 
     /// <summary>
     /// Botanical Garden.
     /// </summary>
-    [EnumMember(Value = "botanical_garden")]
-    BotanicalGarden,
+    public static PlaceLocationTypeAb BotanicalGarden { get; } = new("botanical_garden");
 
     /// <summary>
     /// Bowling Alley.
     /// </summary>
-    [EnumMember(Value = "bowling_alley")]
-    BowlingAlley,
+    public static PlaceLocationTypeAb BowlingAlley { get; } = new("bowling_alley");
 
     /// <summary>
     /// Casino.
     /// </summary>
-    [EnumMember(Value = "casino")]
-    Casino,
+    public static PlaceLocationTypeAb Casino { get; } = new("casino");
 
     /// <summary>
     /// Children's Camp.
     /// </summary>
-    [EnumMember(Value = "childrens_camp")]
-    ChildrensCamp,
+    public static PlaceLocationTypeAb ChildrensCamp { get; } = new("childrens_camp");
 
     /// <summary>
     /// Comedy Club.
     /// </summary>
-    [EnumMember(Value = "comedy_club")]
-    ComedyClub,
+    public static PlaceLocationTypeAb ComedyClub { get; } = new("comedy_club");
 
     /// <summary>
     /// Community Center.
     /// </summary>
-    [EnumMember(Value = "community_center")]
-    CommunityCenter,
+    public static PlaceLocationTypeAb CommunityCenter { get; } = new("community_center");
 
     /// <summary>
     /// Concert Hall.
     /// </summary>
-    [EnumMember(Value = "concert_hall")]
-    ConcertHall,
+    public static PlaceLocationTypeAb ConcertHall { get; } = new("concert_hall");
 
     /// <summary>
     /// Convention Center.
     /// </summary>
-    [EnumMember(Value = "convention_center")]
-    ConventionCenter,
+    public static PlaceLocationTypeAb ConventionCenter { get; } = new("convention_center");
 
     /// <summary>
     /// Cultural Center.
     /// </summary>
-    [EnumMember(Value = "cultural_center")]
-    CulturalCenter,
+    public static PlaceLocationTypeAb CulturalCenter { get; } = new("cultural_center");
 
     /// <summary>
     /// Cycling Park.
     /// </summary>
-    [EnumMember(Value = "cycling_park")]
-    CyclingPark,
+    public static PlaceLocationTypeAb CyclingPark { get; } = new("cycling_park");
 
     /// <summary>
     /// Dance Hall.
     /// </summary>
-    [EnumMember(Value = "dance_hall")]
-    DanceHall,
+    public static PlaceLocationTypeAb DanceHall { get; } = new("dance_hall");
 
     /// <summary>
     /// Dog Park.
     /// </summary>
-    [EnumMember(Value = "dog_park")]
-    DogPark,
+    public static PlaceLocationTypeAb DogPark { get; } = new("dog_park");
 
     /// <summary>
     /// Event Venue.
     /// </summary>
-    [EnumMember(Value = "event_venue")]
-    EventVenue,
+    public static PlaceLocationTypeAb EventVenue { get; } = new("event_venue");
 
     /// <summary>
     /// Ferris Wheel.
     /// </summary>
-    [EnumMember(Value = "ferris_wheel")]
-    FerrisWheel,
+    public static PlaceLocationTypeAb FerrisWheel { get; } = new("ferris_wheel");
 
     /// <summary>
     /// Garden.
     /// </summary>
-    [EnumMember(Value = "garden")]
-    Garden,
+    public static PlaceLocationTypeAb Garden { get; } = new("garden");
 
     /// <summary>
     /// Hiking Area.
     /// </summary>
-    [EnumMember(Value = "hiking_area")]
-    HikingArea,
+    public static PlaceLocationTypeAb HikingArea { get; } = new("hiking_area");
 
     /// <summary>
     /// Historical Landmark.
     /// </summary>
-    [EnumMember(Value = "historical_landmark")]
-    HistoricalLandmark,
+    public static PlaceLocationTypeAb HistoricalLandmark { get; } = new("historical_landmark");
 
     /// <summary>
     /// Internet Cafe.
     /// </summary>
-    [EnumMember(Value = "internet_cafe")]
-    InternetCafe,
+    public static PlaceLocationTypeAb InternetCafe { get; } = new("internet_cafe");
 
     /// <summary>
     /// Karaoke.
     /// </summary>
-    [EnumMember(Value = "karaoke")]
-    Karaoke,
+    public static PlaceLocationTypeAb Karaoke { get; } = new("karaoke");
 
     /// <summary>
     /// Marina.
     /// </summary>
-    [EnumMember(Value = "marina")]
-    Marina,
+    public static PlaceLocationTypeAb Marina { get; } = new("marina");
 
     /// <summary>
     /// Movie Rental.
     /// </summary>
-    [EnumMember(Value = "movie_rental")]
-    MovieRental,
+    public static PlaceLocationTypeAb MovieRental { get; } = new("movie_rental");
 
     /// <summary>
     /// Movie Theater.
     /// </summary>
-    [EnumMember(Value = "movie_theater")]
-    MovieTheater,
+    public static PlaceLocationTypeAb MovieTheater { get; } = new("movie_theater");
 
     /// <summary>
     /// National Park.
     /// </summary>
-    [EnumMember(Value = "national_park")]
-    NationalPark,
+    public static PlaceLocationTypeAb NationalPark { get; } = new("national_park");
 
     /// <summary>
     /// Night Club.
     /// </summary>
-    [EnumMember(Value = "night_club")]
-    NightClub,
+    public static PlaceLocationTypeAb NightClub { get; } = new("night_club");
 
     /// <summary>
     /// Observation Deck.
     /// </summary>
-    [EnumMember(Value = "observation_deck")]
-    ObservationDeck,
+    public static PlaceLocationTypeAb ObservationDeck { get; } = new("observation_deck");
 
     /// <summary>
     /// Off-Roading Area.
     /// </summary>
-    [EnumMember(Value = "off_roading_area")]
-    OffRoadingArea,
+    public static PlaceLocationTypeAb OffRoadingArea { get; } = new("off_roading_area");
 
     /// <summary>
     /// Opera House.
     /// </summary>
-    [EnumMember(Value = "opera_house")]
-    OperaHouse,
+    public static PlaceLocationTypeAb OperaHouse { get; } = new("opera_house");
 
     /// <summary>
     /// Park.
     /// </summary>
-    [EnumMember(Value = "park")]
-    Park,
+    public static PlaceLocationTypeAb Park { get; } = new("park");
 
     /// <summary>
     /// Philharmonic Hall.
     /// </summary>
-    [EnumMember(Value = "philharmonic_hall")]
-    PhilharmonicHall,
+    public static PlaceLocationTypeAb PhilharmonicHall { get; } = new("philharmonic_hall");
 
     /// <summary>
     /// Picnic Ground.
     /// </summary>
-    [EnumMember(Value = "picnic_ground")]
-    PicnicGround,
+    public static PlaceLocationTypeAb PicnicGround { get; } = new("picnic_ground");
 
     /// <summary>
     /// Planetarium.
     /// </summary>
-    [EnumMember(Value = "planetarium")]
-    Planetarium,
+    public static PlaceLocationTypeAb Planetarium { get; } = new("planetarium");
 
     /// <summary>
     /// Plaza.
     /// </summary>
-    [EnumMember(Value = "plaza")]
-    Plaza,
+    public static PlaceLocationTypeAb Plaza { get; } = new("plaza");
 
     /// <summary>
     /// Roller Coaster.
     /// </summary>
-    [EnumMember(Value = "roller_coaster")]
-    RollerCoaster,
+    public static PlaceLocationTypeAb RollerCoaster { get; } = new("roller_coaster");
 
     /// <summary>
     /// Skateboard Park.
     /// </summary>
-    [EnumMember(Value = "skateboard_park")]
-    SkateboardPark,
+    public static PlaceLocationTypeAb SkateboardPark { get; } = new("skateboard_park");
 
     /// <summary>
     /// State Park.
     /// </summary>
-    [EnumMember(Value = "state_park")]
-    StatePark,
+    public static PlaceLocationTypeAb StatePark { get; } = new("state_park");
 
     /// <summary>
     /// Tourist Attraction.
     /// </summary>
-    [EnumMember(Value = "tourist_attraction")]
-    TouristAttraction,
+    public static PlaceLocationTypeAb TouristAttraction { get; } = new("tourist_attraction");
 
     /// <summary>
     /// Video Arcade.
     /// </summary>
-    [EnumMember(Value = "video_arcade")]
-    VideoArcade,
+    public static PlaceLocationTypeAb VideoArcade { get; } = new("video_arcade");
 
     /// <summary>
     /// Visitor Center.
     /// </summary>
-    [EnumMember(Value = "visitor_center")]
-    VisitorCenter,
+    public static PlaceLocationTypeAb VisitorCenter { get; } = new("visitor_center");
 
     /// <summary>
     /// Water Park.
     /// </summary>
-    [EnumMember(Value = "water_park")]
-    WaterPark,
+    public static PlaceLocationTypeAb WaterPark { get; } = new("water_park");
 
     /// <summary>
     /// Wedding Venue.
     /// </summary>
-    [EnumMember(Value = "wedding_venue")]
-    WeddingVenue,
+    public static PlaceLocationTypeAb WeddingVenue { get; } = new("wedding_venue");
 
     /// <summary>
     /// Wildlife Park.
     /// </summary>
-    [EnumMember(Value = "wildlife_park")]
-    WildlifePark,
+    public static PlaceLocationTypeAb WildlifePark { get; } = new("wildlife_park");
 
     /// <summary>
     /// Wildlife Refuge.
     /// </summary>
-    [EnumMember(Value = "wildlife_refuge")]
-    WildlifeRefuge,
+    public static PlaceLocationTypeAb WildlifeRefuge { get; } = new("wildlife_refuge");
 
     /// <summary>
     /// Zoo.
     /// </summary>
-    [EnumMember(Value = "zoo")]
-    Zoo,
+    public static PlaceLocationTypeAb Zoo { get; } = new("zoo");
 
     /// <summary>
     /// Public Bath.
     /// </summary>
-    [EnumMember(Value = "public_bath")]
-    PublicBath,
+    public static PlaceLocationTypeAb PublicBath { get; } = new("public_bath");
 
     /// <summary>
     /// Public Bathroom.
     /// </summary>
-    [EnumMember(Value = "public_bathroom")]
-    PublicBathroom,
+    public static PlaceLocationTypeAb PublicBathroom { get; } = new("public_bathroom");
 
     /// <summary>
     /// Stable.
     /// </summary>
-    [EnumMember(Value = "stable")]
-    Stable,
+    public static PlaceLocationTypeAb Stable { get; } = new("stable");
 
     /// <summary>
     /// Accounting.
     /// </summary>
-    [EnumMember(Value = "accounting")]
-    Accounting,
+    public static PlaceLocationTypeAb Accounting { get; } = new("accounting");
 
     /// <summary>
     /// ATM.
     /// </summary>
-    [EnumMember(Value = "atm")]
-    ATM,
+    public static PlaceLocationTypeAb ATM { get; } = new("atm");
 
     /// <summary>
     /// Bank.
     /// </summary>
-    [EnumMember(Value = "bank")]
-    Bank,
+    public static PlaceLocationTypeAb Bank { get; } = new("bank");
 
     /// <summary>
     /// Acai Shop.
     /// </summary>
-    [EnumMember(Value = "acai_shop")]
-    AcaiShop,
+    public static PlaceLocationTypeAb AcaiShop { get; } = new("acai_shop");
 
     /// <summary>
     /// Afghani Restaurant.
     /// </summary>
-    [EnumMember(Value = "afghani_restaurant")]
-    AfghaniRestaurant,
+    public static PlaceLocationTypeAb AfghaniRestaurant { get; } = new("afghani_restaurant");
 
     /// <summary>
     /// African Restaurant.
     /// </summary>
-    [EnumMember(Value = "african_restaurant")]
-    AfricanRestaurant,
+    public static PlaceLocationTypeAb AfricanRestaurant { get; } = new("african_restaurant");
 
     /// <summary>
     /// American Restaurant.
     /// </summary>
-    [EnumMember(Value = "american_restaurant")]
-    AmericanRestaurant,
+    public static PlaceLocationTypeAb AmericanRestaurant { get; } = new("american_restaurant");
 
     /// <summary>
     /// Asian Restaurant.
     /// </summary>
-    [EnumMember(Value = "asian_restaurant")]
-    AsianRestaurant,
+    public static PlaceLocationTypeAb AsianRestaurant { get; } = new("asian_restaurant");
 
     /// <summary>
     /// Bagel Shop.
     /// </summary>
-    [EnumMember(Value = "bagel_shop")]
-    BagelShop,
+    public static PlaceLocationTypeAb BagelShop { get; } = new("bagel_shop");
 
     /// <summary>
     /// Bakery.
     /// </summary>
-    [EnumMember(Value = "bakery")]
-    Bakery,
+    public static PlaceLocationTypeAb Bakery { get; } = new("bakery");
 
     /// <summary>
     /// Bar.
     /// </summary>
-    [EnumMember(Value = "bar")]
-    Bar,
+    public static PlaceLocationTypeAb Bar { get; } = new("bar");
 
     /// <summary>
     /// Bar and Grill.
     /// </summary>
-    [EnumMember(Value = "bar_and_grill")]
-    BarAndGrill,
+    public static PlaceLocationTypeAb BarAndGrill { get; } = new("bar_and_grill");
 
     /// <summary>
     /// Barbecue Restaurant.
     /// </summary>
-    [EnumMember(Value = "barbecue_restaurant")]
-    BarbecueRestaurant,
+    public static PlaceLocationTypeAb BarbecueRestaurant { get; } = new("barbecue_restaurant");
 
     /// <summary>
     /// Brazilian Restaurant.
     /// </summary>
-    [EnumMember(Value = "brazilian_restaurant")]
-    BrazilianRestaurant,
+    public static PlaceLocationTypeAb BrazilianRestaurant { get; } = new("brazilian_restaurant");
 
     /// <summary>
     /// Breakfast Restaurant.
     /// </summary>
-    [EnumMember(Value = "breakfast_restaurant")]
-    BreakfastRestaurant,
+    public static PlaceLocationTypeAb BreakfastRestaurant { get; } = new("breakfast_restaurant");
 
     /// <summary>
     /// Brunch Restaurant.
     /// </summary>
-    [EnumMember(Value = "brunch_restaurant")]
-    BrunchRestaurant,
+    public static PlaceLocationTypeAb BrunchRestaurant { get; } = new("brunch_restaurant");
 
     /// <summary>
     /// Buffet Restaurant.
     /// </summary>
-    [EnumMember(Value = "buffet_restaurant")]
-    BuffetRestaurant,
+    public static PlaceLocationTypeAb BuffetRestaurant { get; } = new("buffet_restaurant");
 
     /// <summary>
     /// Cafe.
     /// </summary>
-    [EnumMember(Value = "cafe")]
-    Cafe,
+    public static PlaceLocationTypeAb Cafe { get; } = new("cafe");
 
     /// <summary>
     /// Cafeteria.
     /// </summary>
-    [EnumMember(Value = "cafeteria")]
-    Cafeteria,
+    public static PlaceLocationTypeAb Cafeteria { get; } = new("cafeteria");
 
     /// <summary>
     /// Candy Store.
     /// </summary>
-    [EnumMember(Value = "candy_store")]
-    CandyStore,
+    public static PlaceLocationTypeAb CandyStore { get; } = new("candy_store");
 
     /// <summary>
     /// Cat Cafe.
     /// </summary>
-    [EnumMember(Value = "cat_cafe")]
-    CatCafe,
+    public static PlaceLocationTypeAb CatCafe { get; } = new("cat_cafe");
 
     /// <summary>
     /// Chinese Restaurant.
     /// </summary>
-    [EnumMember(Value = "chinese_restaurant")]
-    ChineseRestaurant,
+    public static PlaceLocationTypeAb ChineseRestaurant { get; } = new("chinese_restaurant");
 
     /// <summary>
     /// Chocolate Factory.
     /// </summary>
-    [EnumMember(Value = "chocolate_factory")]
-    ChocolateFactory,
+    public static PlaceLocationTypeAb ChocolateFactory { get; } = new("chocolate_factory");
 
     /// <summary>
     /// Chocolate Shop.
     /// </summary>
-    [EnumMember(Value = "chocolate_shop")]
-    ChocolateShop,
+    public static PlaceLocationTypeAb ChocolateShop { get; } = new("chocolate_shop");
 
     /// <summary>
     /// Coffee Shop.
     /// </summary>
-    [EnumMember(Value = "coffee_shop")]
-    CoffeeShop,
+    public static PlaceLocationTypeAb CoffeeShop { get; } = new("coffee_shop");
 
     /// <summary>
     /// Confectionery.
     /// </summary>
-    [EnumMember(Value = "confectionery")]
-    Confectionery,
+    public static PlaceLocationTypeAb Confectionery { get; } = new("confectionery");
 
     /// <summary>
     /// Deli.
     /// </summary>
-    [EnumMember(Value = "deli")]
-    Deli,
+    public static PlaceLocationTypeAb Deli { get; } = new("deli");
 
     /// <summary>
     /// Dessert Restaurant.
     /// </summary>
-    [EnumMember(Value = "dessert_restaurant")]
-    DessertRestaurant,
+    public static PlaceLocationTypeAb DessertRestaurant { get; } = new("dessert_restaurant");
 
     /// <summary>
     /// Dessert Shop.
     /// </summary>
-    [EnumMember(Value = "dessert_shop")]
-    DessertShop,
+    public static PlaceLocationTypeAb DessertShop { get; } = new("dessert_shop");
 
     /// <summary>
     /// Diner.
     /// </summary>
-    [EnumMember(Value = "diner")]
-    Diner,
+    public static PlaceLocationTypeAb Diner { get; } = new("diner");
 
     /// <summary>
     /// Dog Cafe.
     /// </summary>
-    [EnumMember(Value = "dog_cafe")]
-    DogCafe,
+    public static PlaceLocationTypeAb DogCafe { get; } = new("dog_cafe");
 
     /// <summary>
     /// Donut Shop.
     /// </summary>
-    [EnumMember(Value = "donut_shop")]
-    DonutShop,
+    public static PlaceLocationTypeAb DonutShop { get; } = new("donut_shop");
 
     /// <summary>
     /// Fast Food Restaurant.
     /// </summary>
-    [EnumMember(Value = "fast_food_restaurant")]
-    FastFoodRestaurant,
+    public static PlaceLocationTypeAb FastFoodRestaurant { get; } = new("fast_food_restaurant");
 
     /// <summary>
     /// Fine Dining Restaurant.
     /// </summary>
-    [EnumMember(Value = "fine_dining_restaurant")]
-    FineDiningRestaurant,
+    public static PlaceLocationTypeAb FineDiningRestaurant { get; } = new("fine_dining_restaurant");
 
     /// <summary>
     /// Food Court.
     /// </summary>
-    [EnumMember(Value = "food_court")]
-    FoodCourt,
+    public static PlaceLocationTypeAb FoodCourt { get; } = new("food_court");
 
     /// <summary>
     /// French Restaurant.
     /// </summary>
-    [EnumMember(Value = "french_restaurant")]
-    FrenchRestaurant,
+    public static PlaceLocationTypeAb FrenchRestaurant { get; } = new("french_restaurant");
 
     /// <summary>
     /// Greek Restaurant.
     /// </summary>
-    [EnumMember(Value = "greek_restaurant")]
-    GreekRestaurant,
+    public static PlaceLocationTypeAb GreekRestaurant { get; } = new("greek_restaurant");
 
     /// <summary>
     /// Hamburger Restaurant.
     /// </summary>
-    [EnumMember(Value = "hamburger_restaurant")]
-    HamburgerRestaurant,
+    public static PlaceLocationTypeAb HamburgerRestaurant { get; } = new("hamburger_restaurant");
 
     /// <summary>
     /// Ice Cream Shop.
     /// </summary>
-    [EnumMember(Value = "ice_cream_shop")]
-    IceCreamShop,
+    public static PlaceLocationTypeAb IceCreamShop { get; } = new("ice_cream_shop");
 
     /// <summary>
     /// Indian Restaurant.
     /// </summary>
-    [EnumMember(Value = "indian_restaurant")]
-    IndianRestaurant,
+    public static PlaceLocationTypeAb IndianRestaurant { get; } = new("indian_restaurant");
 
     /// <summary>
     /// Indonesian Restaurant.
     /// </summary>
-    [EnumMember(Value = "indonesian_restaurant")]
-    IndonesianRestaurant,
+    public static PlaceLocationTypeAb IndonesianRestaurant { get; } = new("indonesian_restaurant");
 
     /// <summary>
     /// Italian Restaurant.
     /// </summary>
-    [EnumMember(Value = "italian_restaurant")]
-    ItalianRestaurant,
+    public static PlaceLocationTypeAb ItalianRestaurant { get; } = new("italian_restaurant");
 
     /// <summary>
     /// Japanese Restaurant.
     /// </summary>
-    [EnumMember(Value = "japanese_restaurant")]
-    JapaneseRestaurant,
+    public static PlaceLocationTypeAb JapaneseRestaurant { get; } = new("japanese_restaurant");
 
     /// <summary>
     /// Juice Shop.
     /// </summary>
-    [EnumMember(Value = "juice_shop")]
-    JuiceShop,
+    public static PlaceLocationTypeAb JuiceShop { get; } = new("juice_shop");
 
     /// <summary>
     /// Korean Restaurant.
     /// </summary>
-    [EnumMember(Value = "korean_restaurant")]
-    KoreanRestaurant,
+    public static PlaceLocationTypeAb KoreanRestaurant { get; } = new("korean_restaurant");
 
     /// <summary>
     /// Lebanese Restaurant.
     /// </summary>
-    [EnumMember(Value = "lebanese_restaurant")]
-    LebaneseRestaurant,
+    public static PlaceLocationTypeAb LebaneseRestaurant { get; } = new("lebanese_restaurant");
 
     /// <summary>
     /// Meal Delivery.
     /// </summary>
-    [EnumMember(Value = "meal_delivery")]
-    MealDelivery,
+    public static PlaceLocationTypeAb MealDelivery { get; } = new("meal_delivery");
 
     /// <summary>
     /// Meal Takeaway.
     /// </summary>
-    [EnumMember(Value = "meal_takeaway")]
-    MealTakeaway,
+    public static PlaceLocationTypeAb MealTakeaway { get; } = new("meal_takeaway");
 
     /// <summary>
     /// Mediterranean Restaurant.
     /// </summary>
-    [EnumMember(Value = "mediterranean_restaurant")]
-    MediterraneanRestaurant,
+    public static PlaceLocationTypeAb MediterraneanRestaurant { get; } = new("mediterranean_restaurant");
 
     /// <summary>
     /// Mexican Restaurant.
     /// </summary>
-    [EnumMember(Value = "mexican_restaurant")]
-    MexicanRestaurant,
+    public static PlaceLocationTypeAb MexicanRestaurant { get; } = new("mexican_restaurant");
 
     /// <summary>
     /// Middle Eastern Restaurant.
     /// </summary>
-    [EnumMember(Value = "middle_eastern_restaurant")]
-    MiddleEasternRestaurant,
+    public static PlaceLocationTypeAb MiddleEasternRestaurant { get; } = new("middle_eastern_restaurant");
 
     /// <summary>
     /// Pizza Restaurant.
     /// </summary>
-    [EnumMember(Value = "pizza_restaurant")]
-    PizzaRestaurant,
+    public static PlaceLocationTypeAb PizzaRestaurant { get; } = new("pizza_restaurant");
 
     /// <summary>
     /// Pub.
     /// </summary>
-    [EnumMember(Value = "pub")]
-    Pub,
+    public static PlaceLocationTypeAb Pub { get; } = new("pub");
 
     /// <summary>
     /// Ramen Restaurant.
     /// </summary>
-    [EnumMember(Value = "ramen_restaurant")]
-    RamenRestaurant,
+    public static PlaceLocationTypeAb RamenRestaurant { get; } = new("ramen_restaurant");
 
     /// <summary>
     /// Restaurant.
     /// </summary>
-    [EnumMember(Value = "restaurant")]
-    Restaurant,
+    public static PlaceLocationTypeAb Restaurant { get; } = new("restaurant");
 
     /// <summary>
     /// Sandwich Shop.
     /// </summary>
-    [EnumMember(Value = "sandwich_shop")]
-    SandwichShop,
+    public static PlaceLocationTypeAb SandwichShop { get; } = new("sandwich_shop");
 
     /// <summary>
     /// Seafood Restaurant.
     /// </summary>
-    [EnumMember(Value = "seafood_restaurant")]
-    SeafoodRestaurant,
+    public static PlaceLocationTypeAb SeafoodRestaurant { get; } = new("seafood_restaurant");
 
     /// <summary>
     /// Spanish Restaurant.
     /// </summary>
-    [EnumMember(Value = "spanish_restaurant")]
-    SpanishRestaurant,
+    public static PlaceLocationTypeAb SpanishRestaurant { get; } = new("spanish_restaurant");
 
     /// <summary>
     /// Steak House.
     /// </summary>
-    [EnumMember(Value = "steak_house")]
-    SteakHouse,
+    public static PlaceLocationTypeAb SteakHouse { get; } = new("steak_house");
 
     /// <summary>
     /// Sushi Restaurant.
     /// </summary>
-    [EnumMember(Value = "sushi_restaurant")]
-    SushiRestaurant,
+    public static PlaceLocationTypeAb SushiRestaurant { get; } = new("sushi_restaurant");
 
     /// <summary>
     /// Tea House.
     /// </summary>
-    [EnumMember(Value = "tea_house")]
-    TeaHouse,
+    public static PlaceLocationTypeAb TeaHouse { get; } = new("tea_house");
 
     /// <summary>
     /// Thai Restaurant.
     /// </summary>
-    [EnumMember(Value = "thai_restaurant")]
-    ThaiRestaurant,
+    public static PlaceLocationTypeAb ThaiRestaurant { get; } = new("thai_restaurant");
 
     /// <summary>
     /// Turkish Restaurant.
     /// </summary>
-    [EnumMember(Value = "turkish_restaurant")]
-    TurkishRestaurant,
+    public static PlaceLocationTypeAb TurkishRestaurant { get; } = new("turkish_restaurant");
 
     /// <summary>
     /// Vegan Restaurant.
     /// </summary>
-    [EnumMember(Value = "vegan_restaurant")]
-    VeganRestaurant,
+    public static PlaceLocationTypeAb VeganRestaurant { get; } = new("vegan_restaurant");
 
     /// <summary>
     /// Vegetarian Restaurant.
     /// </summary>
-    [EnumMember(Value = "vegetarian_restaurant")]
-    VegetarianRestaurant,
+    public static PlaceLocationTypeAb VegetarianRestaurant { get; } = new("vegetarian_restaurant");
 
     /// <summary>
     /// Vietnamese Restaurant.
     /// </summary>
-    [EnumMember(Value = "vietnamese_restaurant")]
-    VietnameseRestaurant,
+    public static PlaceLocationTypeAb VietnameseRestaurant { get; } = new("vietnamese_restaurant");
 
     /// <summary>
     /// Wine Bar.
     /// </summary>
-    [EnumMember(Value = "wine_bar")]
-    WineBar,
+    public static PlaceLocationTypeAb WineBar { get; } = new("wine_bar");
 
     /// <summary>
     /// Administrative Area Level 1.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_1")]
-    AdministrativeAreaLevel1,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel1 { get; } = new("administrative_area_level_1");
 
     /// <summary>
     /// Administrative Area Level 2.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_2")]
-    AdministrativeAreaLevel2,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel2 { get; } = new("administrative_area_level_2");
 
     /// <summary>
     /// Country.
     /// </summary>
-    [EnumMember(Value = "country")]
-    Country,
+    public static PlaceLocationTypeAb Country { get; } = new("country");
 
     /// <summary>
     /// Locality.
     /// </summary>
-    [EnumMember(Value = "locality")]
-    Locality,
+    public static PlaceLocationTypeAb Locality { get; } = new("locality");
 
     /// <summary>
     /// Postal Code.
     /// </summary>
-    [EnumMember(Value = "postal_code")]
-    PostalCode,
+    public static PlaceLocationTypeAb PostalCode { get; } = new("postal_code");
 
     /// <summary>
     /// School District.
     /// </summary>
-    [EnumMember(Value = "school_district")]
-    SchoolDistrict,
+    public static PlaceLocationTypeAb SchoolDistrict { get; } = new("school_district");
 
     /// <summary>
     /// City Hall.
     /// </summary>
-    [EnumMember(Value = "city_hall")]
-    CityHall,
+    public static PlaceLocationTypeAb CityHall { get; } = new("city_hall");
 
     /// <summary>
     /// Courthouse.
     /// </summary>
-    [EnumMember(Value = "courthouse")]
-    Courthouse,
+    public static PlaceLocationTypeAb Courthouse { get; } = new("courthouse");
 
     /// <summary>
     /// Embassy.
     /// </summary>
-    [EnumMember(Value = "embassy")]
-    Embassy,
+    public static PlaceLocationTypeAb Embassy { get; } = new("embassy");
 
     /// <summary>
     /// Fire Station.
     /// </summary>
-    [EnumMember(Value = "fire_station")]
-    FireStation,
+    public static PlaceLocationTypeAb FireStation { get; } = new("fire_station");
 
     /// <summary>
     /// Government Office.
     /// </summary>
-    [EnumMember(Value = "government_office")]
-    GovernmentOffice,
+    public static PlaceLocationTypeAb GovernmentOffice { get; } = new("government_office");
 
     /// <summary>
     /// Local Government Office.
     /// </summary>
-    [EnumMember(Value = "local_government_office")]
-    LocalGovernmentOffice,
+    public static PlaceLocationTypeAb LocalGovernmentOffice { get; } = new("local_government_office");
 
     /// <summary>
     /// Neighborhood Police Station (Japan only).
     /// </summary>
-    [EnumMember(Value = "neighborhood_police_station")]
-    NeighborhoodPoliceStation,
+    public static PlaceLocationTypeAb NeighborhoodPoliceStation { get; } = new("neighborhood_police_station");
 
     /// <summary>
     /// Police.
     /// </summary>
-    [EnumMember(Value = "police")]
-    Police,
+    public static PlaceLocationTypeAb Police { get; } = new("police");
 
     /// <summary>
     /// Post Office.
     /// </summary>
-    [EnumMember(Value = "post_office")]
-    PostOffice,
+    public static PlaceLocationTypeAb PostOffice { get; } = new("post_office");
 
     /// <summary>
     /// Chiropractor.
     /// </summary>
-    [EnumMember(Value = "chiropractor")]
-    Chiropractor,
+    public static PlaceLocationTypeAb Chiropractor { get; } = new("chiropractor");
 
     /// <summary>
     /// Dental Clinic.
     /// </summary>
-    [EnumMember(Value = "dental_clinic")]
-    DentalClinic,
+    public static PlaceLocationTypeAb DentalClinic { get; } = new("dental_clinic");
 
     /// <summary>
     /// Dentist.
     /// </summary>
-    [EnumMember(Value = "dentist")]
-    Dentist,
+    public static PlaceLocationTypeAb Dentist { get; } = new("dentist");
 
     /// <summary>
     /// Doctor.
     /// </summary>
-    [EnumMember(Value = "doctor")]
-    Doctor,
+    public static PlaceLocationTypeAb Doctor { get; } = new("doctor");
 
     /// <summary>
     /// Drugstore.
     /// </summary>
-    [EnumMember(Value = "drugstore")]
-    Drugstore,
+    public static PlaceLocationTypeAb Drugstore { get; } = new("drugstore");
 
     /// <summary>
     /// Hospital.
     /// </summary>
-    [EnumMember(Value = "hospital")]
-    Hospital,
+    public static PlaceLocationTypeAb Hospital { get; } = new("hospital");
 
     /// <summary>
     /// Massage.
     /// </summary>
-    [EnumMember(Value = "massage")]
-    Massage,
+    public static PlaceLocationTypeAb Massage { get; } = new("massage");
 
     /// <summary>
     /// Medical Lab.
     /// </summary>
-    [EnumMember(Value = "medical_lab")]
-    MedicalLab,
+    public static PlaceLocationTypeAb MedicalLab { get; } = new("medical_lab");
 
     /// <summary>
     /// Pharmacy.
     /// </summary>
-    [EnumMember(Value = "pharmacy")]
-    Pharmacy,
+    public static PlaceLocationTypeAb Pharmacy { get; } = new("pharmacy");
 
     /// <summary>
     /// Physiotherapist.
     /// </summary>
-    [EnumMember(Value = "physiotherapist")]
-    Physiotherapist,
+    public static PlaceLocationTypeAb Physiotherapist { get; } = new("physiotherapist");
 
     /// <summary>
     /// Sauna.
     /// </summary>
-    [EnumMember(Value = "sauna")]
-    Sauna,
+    public static PlaceLocationTypeAb Sauna { get; } = new("sauna");
 
     /// <summary>
     /// Skin Care Clinic.
     /// </summary>
-    [EnumMember(Value = "skin_care_clinic")]
-    SkinCareClinic,
+    public static PlaceLocationTypeAb SkinCareClinic { get; } = new("skin_care_clinic");
 
     /// <summary>
     /// Spa.
     /// </summary>
-    [EnumMember(Value = "spa")]
-    Spa,
+    public static PlaceLocationTypeAb Spa { get; } = new("spa");
 
     /// <summary>
     /// Tanning Studio.
     /// </summary>
-    [EnumMember(Value = "tanning_studio")]
-    TanningStudio,
+    public static PlaceLocationTypeAb TanningStudio { get; } = new("tanning_studio");
 
     /// <summary>
     /// Wellness Center.
     /// </summary>
-    [EnumMember(Value = "wellness_center")]
-    WellnessCenter,
+    public static PlaceLocationTypeAb WellnessCenter { get; } = new("wellness_center");
 
     /// <summary>
     /// Yoga Studio.
     /// </summary>
-    [EnumMember(Value = "yoga_studio")]
-    YogaStudio,
+    public static PlaceLocationTypeAb YogaStudio { get; } = new("yoga_studio");
 
     /// <summary>
     /// Apartment Building.
     /// </summary>
-    [EnumMember(Value = "apartment_building")]
-    ApartmentBuilding,
+    public static PlaceLocationTypeAb ApartmentBuilding { get; } = new("apartment_building");
 
     /// <summary>
     /// Apartment Complex.
     /// </summary>
-    [EnumMember(Value = "apartment_complex")]
-    ApartmentComplex,
+    public static PlaceLocationTypeAb ApartmentComplex { get; } = new("apartment_complex");
 
     /// <summary>
     /// Condominium Complex.
     /// </summary>
-    [EnumMember(Value = "condominium_complex")]
-    CondominiumComplex,
+    public static PlaceLocationTypeAb CondominiumComplex { get; } = new("condominium_complex");
 
     /// <summary>
     /// Housing Complex.
     /// </summary>
-    [EnumMember(Value = "housing_complex")]
-    HousingComplex,
+    public static PlaceLocationTypeAb HousingComplex { get; } = new("housing_complex");
 
     /// <summary>
     /// Bed and Breakfast.
     /// </summary>
-    [EnumMember(Value = "bed_and_breakfast")]
-    BedAndBreakfast,
+    public static PlaceLocationTypeAb BedAndBreakfast { get; } = new("bed_and_breakfast");
 
     /// <summary>
     /// Budget Japanese Inn.
     /// </summary>
-    [EnumMember(Value = "budget_japanese_inn")]
-    BudgetJapaneseInn,
+    public static PlaceLocationTypeAb BudgetJapaneseInn { get; } = new("budget_japanese_inn");
 
     /// <summary>
     /// Campground.
     /// </summary>
-    [EnumMember(Value = "campground")]
-    Campground,
+    public static PlaceLocationTypeAb Campground { get; } = new("campground");
 
     /// <summary>
     /// Camping Cabin.
     /// </summary>
-    [EnumMember(Value = "camping_cabin")]
-    CampingCabin,
+    public static PlaceLocationTypeAb CampingCabin { get; } = new("camping_cabin");
 
     /// <summary>
     /// Cottage.
     /// </summary>
-    [EnumMember(Value = "cottage")]
-    Cottage,
+    public static PlaceLocationTypeAb Cottage { get; } = new("cottage");
 
     /// <summary>
     /// Extended Stay Hotel.
     /// </summary>
-    [EnumMember(Value = "extended_stay_hotel")]
-    ExtendedStayHotel,
+    public static PlaceLocationTypeAb ExtendedStayHotel { get; } = new("extended_stay_hotel");
 
     /// <summary>
     /// Farmstay.
     /// </summary>
-    [EnumMember(Value = "farmstay")]
-    Farmstay,
+    public static PlaceLocationTypeAb Farmstay { get; } = new("farmstay");
 
     /// <summary>
     /// Guest House.
     /// </summary>
-    [EnumMember(Value = "guest_house")]
-    GuestHouse,
+    public static PlaceLocationTypeAb GuestHouse { get; } = new("guest_house");
 
     /// <summary>
     /// Hostel.
     /// </summary>
-    [EnumMember(Value = "hostel")]
-    Hostel,
+    public static PlaceLocationTypeAb Hostel { get; } = new("hostel");
 
     /// <summary>
     /// Hotel.
     /// </summary>
-    [EnumMember(Value = "hotel")]
-    Hotel,
+    public static PlaceLocationTypeAb Hotel { get; } = new("hotel");
 
     /// <summary>
     /// Inn.
     /// </summary>
-    [EnumMember(Value = "inn")]
-    Inn,
+    public static PlaceLocationTypeAb Inn { get; } = new("inn");
 
     /// <summary>
     /// Japanese Inn.
     /// </summary>
-    [EnumMember(Value = "japanese_inn")]
-    JapaneseInn,
+    public static PlaceLocationTypeAb JapaneseInn { get; } = new("japanese_inn");
 
     /// <summary>
     /// Lodging.
     /// </summary>
-    [EnumMember(Value = "lodging")]
-    Lodging,
+    public static PlaceLocationTypeAb Lodging { get; } = new("lodging");
 
     /// <summary>
     /// Mobile Home Park.
     /// </summary>
-    [EnumMember(Value = "mobile_home_park")]
-    MobileHomePark,
+    public static PlaceLocationTypeAb MobileHomePark { get; } = new("mobile_home_park");
 
     /// <summary>
     /// Motel.
     /// </summary>
-    [EnumMember(Value = "motel")]
-    Motel,
+    public static PlaceLocationTypeAb Motel { get; } = new("motel");
 
     /// <summary>
     /// Private Guest Room.
     /// </summary>
-    [EnumMember(Value = "private_guest_room")]
-    PrivateGuestRoom,
+    public static PlaceLocationTypeAb PrivateGuestRoom { get; } = new("private_guest_room");
 
     /// <summary>
     /// Resort Hotel.
     /// </summary>
-    [EnumMember(Value = "resort_hotel")]
-    ResortHotel,
+    public static PlaceLocationTypeAb ResortHotel { get; } = new("resort_hotel");
 
     /// <summary>
     /// RV Park.
     /// </summary>
-    [EnumMember(Value = "rv_park")]
-    RvPark,
+    public static PlaceLocationTypeAb RvPark { get; } = new("rv_park");
 
     /// <summary>
     /// Beach.
     /// </summary>
-    [EnumMember(Value = "beach")]
-    Beach,
+    public static PlaceLocationTypeAb Beach { get; } = new("beach");
 
     /// <summary>
     /// Church.
     /// </summary>
-    [EnumMember(Value = "church")]
-    Church,
+    public static PlaceLocationTypeAb Church { get; } = new("church");
 
     /// <summary>
     /// Hindu Temple.
     /// </summary>
-    [EnumMember(Value = "hindu_temple")]
-    HinduTemple,
+    public static PlaceLocationTypeAb HinduTemple { get; } = new("hindu_temple");
 
     /// <summary>
     /// Mosque.
     /// </summary>
-    [EnumMember(Value = "mosque")]
-    Mosque,
+    public static PlaceLocationTypeAb Mosque { get; } = new("mosque");
 
     /// <summary>
     /// Synagogue.
     /// </summary>
-    [EnumMember(Value = "synagogue")]
-    Synagogue,
+    public static PlaceLocationTypeAb Synagogue { get; } = new("synagogue");
 
     /// <summary>
     /// Astrologer.
     /// </summary>
-    [EnumMember(Value = "astrologer")]
-    Astrologer,
+    public static PlaceLocationTypeAb Astrologer { get; } = new("astrologer");
 
     /// <summary>
     /// Barber Shop.
     /// </summary>
-    [EnumMember(Value = "barber_shop")]
-    BarberShop,
+    public static PlaceLocationTypeAb BarberShop { get; } = new("barber_shop");
 
     /// <summary>
     /// Beautician.
     /// </summary>
-    [EnumMember(Value = "beautician")]
-    Beautician,
+    public static PlaceLocationTypeAb Beautician { get; } = new("beautician");
 
     /// <summary>
     /// Beauty Salon.
     /// </summary>
-    [EnumMember(Value = "beauty_salon")]
-    BeautySalon,
+    public static PlaceLocationTypeAb BeautySalon { get; } = new("beauty_salon");
 
     /// <summary>
     /// Body Art Service.
     /// </summary>
-    [EnumMember(Value = "body_art_service")]
-    BodyArtService,
+    public static PlaceLocationTypeAb BodyArtService { get; } = new("body_art_service");
 
     /// <summary>
     /// Catering Service.
     /// </summary>
-    [EnumMember(Value = "catering_service")]
-    CateringService,
+    public static PlaceLocationTypeAb CateringService { get; } = new("catering_service");
 
     /// <summary>
     /// Cemetery.
     /// </summary>
-    [EnumMember(Value = "cemetery")]
-    Cemetery,
+    public static PlaceLocationTypeAb Cemetery { get; } = new("cemetery");
 
     /// <summary>
     /// Child Care Agency.
     /// </summary>
-    [EnumMember(Value = "child_care_agency")]
-    ChildCareAgency,
+    public static PlaceLocationTypeAb ChildCareAgency { get; } = new("child_care_agency");
 
     /// <summary>
     /// Consultant.
     /// </summary>
-    [EnumMember(Value = "consultant")]
-    Consultant,
+    public static PlaceLocationTypeAb Consultant { get; } = new("consultant");
 
     /// <summary>
     /// Courier Service.
     /// </summary>
-    [EnumMember(Value = "courier_service")]
-    CourierService,
+    public static PlaceLocationTypeAb CourierService { get; } = new("courier_service");
 
     /// <summary>
     /// Electrician.
     /// </summary>
-    [EnumMember(Value = "electrician")]
-    Electrician,
+    public static PlaceLocationTypeAb Electrician { get; } = new("electrician");
 
     /// <summary>
     /// Florist.
     /// </summary>
-    [EnumMember(Value = "florist")]
-    Florist,
+    public static PlaceLocationTypeAb Florist { get; } = new("florist");
 
     /// <summary>
     /// Food Delivery.
     /// </summary>
-    [EnumMember(Value = "food_delivery")]
-    FoodDelivery,
+    public static PlaceLocationTypeAb FoodDelivery { get; } = new("food_delivery");
 
     /// <summary>
     /// Foot Care.
     /// </summary>
-    [EnumMember(Value = "foot_care")]
-    FootCare,
+    public static PlaceLocationTypeAb FootCare { get; } = new("foot_care");
 
     /// <summary>
     /// Funeral Home.
     /// </summary>
-    [EnumMember(Value = "funeral_home")]
-    FuneralHome,
+    public static PlaceLocationTypeAb FuneralHome { get; } = new("funeral_home");
 
     /// <summary>
     /// Hair Care.
     /// </summary>
-    [EnumMember(Value = "hair_care")]
-    HairCare,
+    public static PlaceLocationTypeAb HairCare { get; } = new("hair_care");
 
     /// <summary>
     /// Hair Salon.
     /// </summary>
-    [EnumMember(Value = "hair_salon")]
-    HairSalon,
+    public static PlaceLocationTypeAb HairSalon { get; } = new("hair_salon");
 
     /// <summary>
     /// Insurance Agency.
     /// </summary>
-    [EnumMember(Value = "insurance_agency")]
-    InsuranceAgency,
+    public static PlaceLocationTypeAb InsuranceAgency { get; } = new("insurance_agency");
 
     /// <summary>
     /// Laundry.
     /// </summary>
-    [EnumMember(Value = "laundry")]
-    Laundry,
+    public static PlaceLocationTypeAb Laundry { get; } = new("laundry");
 
     /// <summary>
     /// Lawyer.
     /// </summary>
-    [EnumMember(Value = "lawyer")]
-    Lawyer,
+    public static PlaceLocationTypeAb Lawyer { get; } = new("lawyer");
 
     /// <summary>
     /// Locksmith.
     /// </summary>
-    [EnumMember(Value = "locksmith")]
-    Locksmith,
+    public static PlaceLocationTypeAb Locksmith { get; } = new("locksmith");
 
     /// <summary>
     /// Makeup Artist.
     /// </summary>
-    [EnumMember(Value = "makeup_artist")]
-    MakeupArtist,
+    public static PlaceLocationTypeAb MakeupArtist { get; } = new("makeup_artist");
 
     /// <summary>
     /// Moving Company.
     /// </summary>
-    [EnumMember(Value = "moving_company")]
-    MovingCompany,
+    public static PlaceLocationTypeAb MovingCompany { get; } = new("moving_company");
 
     /// <summary>
     /// Nail Salon.
     /// </summary>
-    [EnumMember(Value = "nail_salon")]
-    NailSalon,
+    public static PlaceLocationTypeAb NailSalon { get; } = new("nail_salon");
 
     /// <summary>
     /// Painter.
     /// </summary>
-    [EnumMember(Value = "painter")]
-    Painter,
+    public static PlaceLocationTypeAb Painter { get; } = new("painter");
 
     /// <summary>
     /// Plumber.
     /// </summary>
-    [EnumMember(Value = "plumber")]
-    Plumber,
+    public static PlaceLocationTypeAb Plumber { get; } = new("plumber");
 
     /// <summary>
     /// Psychic.
     /// </summary>
-    [EnumMember(Value = "psychic")]
-    Psychic,
+    public static PlaceLocationTypeAb Psychic { get; } = new("psychic");
 
     /// <summary>
     /// Real Estate Agency.
     /// </summary>
-    [EnumMember(Value = "real_estate_agency")]
-    RealEstateAgency,
+    public static PlaceLocationTypeAb RealEstateAgency { get; } = new("real_estate_agency");
 
     /// <summary>
     /// Roofing Contractor.
     /// </summary>
-    [EnumMember(Value = "roofing_contractor")]
-    RoofingContractor,
+    public static PlaceLocationTypeAb RoofingContractor { get; } = new("roofing_contractor");
 
     /// <summary>
     /// Storage.
     /// </summary>
-    [EnumMember(Value = "storage")]
-    Storage,
+    public static PlaceLocationTypeAb Storage { get; } = new("storage");
 
     /// <summary>
     /// Summer Camp Organizer.
     /// </summary>
-    [EnumMember(Value = "summer_camp_organizer")]
-    SummerCampOrganizer,
+    public static PlaceLocationTypeAb SummerCampOrganizer { get; } = new("summer_camp_organizer");
 
     /// <summary>
     /// Tailor.
     /// </summary>
-    [EnumMember(Value = "tailor")]
-    Tailor,
+    public static PlaceLocationTypeAb Tailor { get; } = new("tailor");
 
     /// <summary>
     /// Telecommunications Service Provider.
     /// </summary>
-    [EnumMember(Value = "telecommunications_service_provider")]
-    TelecommunicationsServiceProvider,
+    public static PlaceLocationTypeAb TelecommunicationsServiceProvider { get; } = new("telecommunications_service_provider");
 
     /// <summary>
     /// Tour Agency.
     /// </summary>
-    [EnumMember(Value = "tour_agency")]
-    TourAgency,
+    public static PlaceLocationTypeAb TourAgency { get; } = new("tour_agency");
 
     /// <summary>
     /// Tourist Information Center.
     /// </summary>
-    [EnumMember(Value = "tourist_information_center")]
-    TouristInformationCenter,
+    public static PlaceLocationTypeAb TouristInformationCenter { get; } = new("tourist_information_center");
 
     /// <summary>
     /// Travel Agency.
     /// </summary>
-    [EnumMember(Value = "travel_agency")]
-    TravelAgency,
+    public static PlaceLocationTypeAb TravelAgency { get; } = new("travel_agency");
 
     /// <summary>
     /// Veterinary Care.
     /// </summary>
-    [EnumMember(Value = "veterinary_care")]
-    VeterinaryCare,
+    public static PlaceLocationTypeAb VeterinaryCare { get; } = new("veterinary_care");
 
     /// <summary>
     /// Asian Grocery Store.
     /// </summary>
-    [EnumMember(Value = "asian_grocery_store")]
-    AsianGroceryStore,
+    public static PlaceLocationTypeAb AsianGroceryStore { get; } = new("asian_grocery_store");
 
     /// <summary>
     /// Auto Parts Store.
     /// </summary>
-    [EnumMember(Value = "auto_parts_store")]
-    AutoPartsStore,
+    public static PlaceLocationTypeAb AutoPartsStore { get; } = new("auto_parts_store");
 
     /// <summary>
     /// Bicycle Store.
     /// </summary>
-    [EnumMember(Value = "bicycle_store")]
-    BicycleStore,
+    public static PlaceLocationTypeAb BicycleStore { get; } = new("bicycle_store");
 
     /// <summary>
     /// Book Store.
     /// </summary>
-    [EnumMember(Value = "book_store")]
-    BookStore,
+    public static PlaceLocationTypeAb BookStore { get; } = new("book_store");
 
     /// <summary>
     /// Butcher Shop.
     /// </summary>
-    [EnumMember(Value = "butcher_shop")]
-    ButcherShop,
+    public static PlaceLocationTypeAb ButcherShop { get; } = new("butcher_shop");
 
     /// <summary>
     /// Cell Phone Store.
     /// </summary>
-    [EnumMember(Value = "cell_phone_store")]
-    CellPhoneStore,
+    public static PlaceLocationTypeAb CellPhoneStore { get; } = new("cell_phone_store");
 
     /// <summary>
     /// Clothing Store.
     /// </summary>
-    [EnumMember(Value = "clothing_store")]
-    ClothingStore,
+    public static PlaceLocationTypeAb ClothingStore { get; } = new("clothing_store");
 
     /// <summary>
     /// Convenience Store.
     /// </summary>
-    [EnumMember(Value = "convenience_store")]
-    ConvenienceStore,
+    public static PlaceLocationTypeAb ConvenienceStore { get; } = new("convenience_store");
 
     /// <summary>
     /// Department Store.
     /// </summary>
-    [EnumMember(Value = "department_store")]
-    DepartmentStore,
+    public static PlaceLocationTypeAb DepartmentStore { get; } = new("department_store");
 
     /// <summary>
     /// Discount Store.
     /// </summary>
-    [EnumMember(Value = "discount_store")]
-    DiscountStore,
+    public static PlaceLocationTypeAb DiscountStore { get; } = new("discount_store");
 
     /// <summary>
     /// Electronics Store.
     /// </summary>
-    [EnumMember(Value = "electronics_store")]
-    ElectronicsStore,
+    public static PlaceLocationTypeAb ElectronicsStore { get; } = new("electronics_store");
 
     /// <summary>
     /// Food Store.
     /// </summary>
-    [EnumMember(Value = "food_store")]
-    FoodStore,
+    public static PlaceLocationTypeAb FoodStore { get; } = new("food_store");
 
     /// <summary>
     /// Furniture Store.
     /// </summary>
-    [EnumMember(Value = "furniture_store")]
-    FurnitureStore,
+    public static PlaceLocationTypeAb FurnitureStore { get; } = new("furniture_store");
 
     /// <summary>
     /// Gift Shop.
     /// </summary>
-    [EnumMember(Value = "gift_shop")]
-    GiftShop,
+    public static PlaceLocationTypeAb GiftShop { get; } = new("gift_shop");
 
     /// <summary>
     /// Grocery Store.
     /// </summary>
-    [EnumMember(Value = "grocery_store")]
-    GroceryStore,
+    public static PlaceLocationTypeAb GroceryStore { get; } = new("grocery_store");
 
     /// <summary>
     /// Hardware Store.
     /// </summary>
-    [EnumMember(Value = "hardware_store")]
-    HardwareStore,
+    public static PlaceLocationTypeAb HardwareStore { get; } = new("hardware_store");
 
     /// <summary>
     /// Home Goods Store.
     /// </summary>
-    [EnumMember(Value = "home_goods_store")]
-    HomeGoodsStore,
+    public static PlaceLocationTypeAb HomeGoodsStore { get; } = new("home_goods_store");
 
     /// <summary>
     /// Home Improvement Store.
     /// </summary>
-    [EnumMember(Value = "home_improvement_store")]
-    HomeImprovementStore,
+    public static PlaceLocationTypeAb HomeImprovementStore { get; } = new("home_improvement_store");
 
     /// <summary>
     /// Jewelry Store.
     /// </summary>
-    [EnumMember(Value = "jewelry_store")]
-    JewelryStore,
+    public static PlaceLocationTypeAb JewelryStore { get; } = new("jewelry_store");
 
     /// <summary>
     /// Liquor Store.
     /// </summary>
-    [EnumMember(Value = "liquor_store")]
-    LiquorStore,
+    public static PlaceLocationTypeAb LiquorStore { get; } = new("liquor_store");
 
     /// <summary>
     /// Market.
     /// </summary>
-    [EnumMember(Value = "market")]
-    Market,
+    public static PlaceLocationTypeAb Market { get; } = new("market");
 
     /// <summary>
     /// Pet Store.
     /// </summary>
-    [EnumMember(Value = "pet_store")]
-    PetStore,
+    public static PlaceLocationTypeAb PetStore { get; } = new("pet_store");
 
     /// <summary>
     /// Shoe Store.
     /// </summary>
-    [EnumMember(Value = "shoe_store")]
-    ShoeStore,
+    public static PlaceLocationTypeAb ShoeStore { get; } = new("shoe_store");
 
     /// <summary>
     /// Shopping Mall.
     /// </summary>
-    [EnumMember(Value = "shopping_mall")]
-    ShoppingMall,
+    public static PlaceLocationTypeAb ShoppingMall { get; } = new("shopping_mall");
 
     /// <summary>
     /// Sporting Goods Store.
     /// </summary>
-    [EnumMember(Value = "sporting_goods_store")]
-    SportingGoodsStore,
+    public static PlaceLocationTypeAb SportingGoodsStore { get; } = new("sporting_goods_store");
 
     /// <summary>
     /// Store.
     /// </summary>
-    [EnumMember(Value = "store")]
-    Store,
+    public static PlaceLocationTypeAb Store { get; } = new("store");
 
     /// <summary>
     /// Supermarket.
     /// </summary>
-    [EnumMember(Value = "supermarket")]
-    Supermarket,
+    public static PlaceLocationTypeAb Supermarket { get; } = new("supermarket");
 
     /// <summary>
     /// Warehouse Store.
     /// </summary>
-    [EnumMember(Value = "warehouse_store")]
-    WarehouseStore,
+    public static PlaceLocationTypeAb WarehouseStore { get; } = new("warehouse_store");
 
     /// <summary>
     /// Wholesaler.
     /// </summary>
-    [EnumMember(Value = "wholesaler")]
-    Wholesaler,
+    public static PlaceLocationTypeAb Wholesaler { get; } = new("wholesaler");
 
     /// <summary>
     /// Arena.
     /// </summary>
-    [EnumMember(Value = "arena")]
-    Arena,
+    public static PlaceLocationTypeAb Arena { get; } = new("arena");
 
     /// <summary>
     /// Athletic Field.
     /// </summary>
-    [EnumMember(Value = "athletic_field")]
-    AthleticField,
+    public static PlaceLocationTypeAb AthleticField { get; } = new("athletic_field");
 
     /// <summary>
     /// Fishing Charter.
     /// </summary>
-    [EnumMember(Value = "fishing_charter")]
-    FishingCharter,
+    public static PlaceLocationTypeAb FishingCharter { get; } = new("fishing_charter");
 
     /// <summary>
     /// Fishing Pond.
     /// </summary>
-    [EnumMember(Value = "fishing_pond")]
-    FishingPond,
+    public static PlaceLocationTypeAb FishingPond { get; } = new("fishing_pond");
 
     /// <summary>
     /// Fitness Center.
     /// </summary>
-    [EnumMember(Value = "fitness_center")]
-    FitnessCenter,
+    public static PlaceLocationTypeAb FitnessCenter { get; } = new("fitness_center");
 
     /// <summary>
     /// Golf Course.
     /// </summary>
-    [EnumMember(Value = "golf_course")]
-    GolfCourse,
+    public static PlaceLocationTypeAb GolfCourse { get; } = new("golf_course");
 
     /// <summary>
     /// Gym.
     /// </summary>
-    [EnumMember(Value = "gym")]
-    Gym,
+    public static PlaceLocationTypeAb Gym { get; } = new("gym");
 
     /// <summary>
     /// Ice Skating Rink.
     /// </summary>
-    [EnumMember(Value = "ice_skating_rink")]
-    IceSkatingRink,
+    public static PlaceLocationTypeAb IceSkatingRink { get; } = new("ice_skating_rink");
 
     /// <summary>
     /// Playground.
     /// </summary>
-    [EnumMember(Value = "playground")]
-    Playground,
+    public static PlaceLocationTypeAb Playground { get; } = new("playground");
 
     /// <summary>
     /// Ski Resort.
     /// </summary>
-    [EnumMember(Value = "ski_resort")]
-    SkiResort,
+    public static PlaceLocationTypeAb SkiResort { get; } = new("ski_resort");
 
     /// <summary>
     /// Sports Activity Location.
     /// </summary>
-    [EnumMember(Value = "sports_activity_location")]
-    SportsActivityLocation,
+    public static PlaceLocationTypeAb SportsActivityLocation { get; } = new("sports_activity_location");
 
     /// <summary>
     /// Sports Club.
     /// </summary>
-    [EnumMember(Value = "sports_club")]
-    SportsClub,
+    public static PlaceLocationTypeAb SportsClub { get; } = new("sports_club");
 
     /// <summary>
     /// Sports Coaching.
     /// </summary>
-    [EnumMember(Value = "sports_coaching")]
-    SportsCoaching,
+    public static PlaceLocationTypeAb SportsCoaching { get; } = new("sports_coaching");
 
     /// <summary>
     /// Sports Complex.
     /// </summary>
-    [EnumMember(Value = "sports_complex")]
-    SportsComplex,
+    public static PlaceLocationTypeAb SportsComplex { get; } = new("sports_complex");
 
     /// <summary>
     /// Stadium.
     /// </summary>
-    [EnumMember(Value = "stadium")]
-    Stadium,
+    public static PlaceLocationTypeAb Stadium { get; } = new("stadium");
 
     /// <summary>
     /// Swimming Pool.
     /// </summary>
-    [EnumMember(Value = "swimming_pool")]
-    SwimmingPool,
+    public static PlaceLocationTypeAb SwimmingPool { get; } = new("swimming_pool");
 
     /// <summary>
     /// Airport.
     /// </summary>
-    [EnumMember(Value = "airport")]
-    Airport,
+    public static PlaceLocationTypeAb Airport { get; } = new("airport");
 
     /// <summary>
     /// Airstrip.
     /// </summary>
-    [EnumMember(Value = "airstrip")]
-    Airstrip,
+    public static PlaceLocationTypeAb Airstrip { get; } = new("airstrip");
 
     /// <summary>
     /// Bus Station.
     /// </summary>
-    [EnumMember(Value = "bus_station")]
-    BusStation,
+    public static PlaceLocationTypeAb BusStation { get; } = new("bus_station");
 
     /// <summary>
     /// Bus Stop.
     /// </summary>
-    [EnumMember(Value = "bus_stop")]
-    BusStop,
+    public static PlaceLocationTypeAb BusStop { get; } = new("bus_stop");
 
     /// <summary>
     /// Ferry Terminal.
     /// </summary>
-    [EnumMember(Value = "ferry_terminal")]
-    FerryTerminal,
+    public static PlaceLocationTypeAb FerryTerminal { get; } = new("ferry_terminal");
 
     /// <summary>
     /// Heliport.
     /// </summary>
-    [EnumMember(Value = "heliport")]
-    Heliport,
+    public static PlaceLocationTypeAb Heliport { get; } = new("heliport");
 
     /// <summary>
     /// International Airport.
     /// </summary>
-    [EnumMember(Value = "international_airport")]
-    InternationalAirport,
+    public static PlaceLocationTypeAb InternationalAirport { get; } = new("international_airport");
 
     /// <summary>
     /// Light Rail Station.
     /// </summary>
-    [EnumMember(Value = "light_rail_station")]
-    LightRailStation,
+    public static PlaceLocationTypeAb LightRailStation { get; } = new("light_rail_station");
 
     /// <summary>
     /// Park and Ride.
     /// </summary>
-    [EnumMember(Value = "park_and_ride")]
-    ParkAndRide,
+    public static PlaceLocationTypeAb ParkAndRide { get; } = new("park_and_ride");
 
     /// <summary>
     /// Subway Station.
     /// </summary>
-    [EnumMember(Value = "subway_station")]
-    SubwayStation,
+    public static PlaceLocationTypeAb SubwayStation { get; } = new("subway_station");
 
     /// <summary>
     /// Taxi Stand.
     /// </summary>
-    [EnumMember(Value = "taxi_stand")]
-    TaxiStand,
+    public static PlaceLocationTypeAb TaxiStand { get; } = new("taxi_stand");
 
     /// <summary>
     /// Train Station.
     /// </summary>
-    [EnumMember(Value = "train_station")]
-    TrainStation,
+    public static PlaceLocationTypeAb TrainStation { get; } = new("train_station");
 
     /// <summary>
     /// Transit Depot.
     /// </summary>
-    [EnumMember(Value = "transit_depot")]
-    TransitDepot,
+    public static PlaceLocationTypeAb TransitDepot { get; } = new("transit_depot");
 
     /// <summary>
     /// Transit Station.
     /// </summary>
-    [EnumMember(Value = "transit_station")]
-    TransitStation,
+    public static PlaceLocationTypeAb TransitStation { get; } = new("transit_station");
 
     /// <summary>
     /// Truck Stop.
     /// </summary>
-    [EnumMember(Value = "truck_stop")]
-    TruckStop,
+    public static PlaceLocationTypeAb TruckStop { get; } = new("truck_stop");
 
     /// <summary>
     /// Administrative Area Level 3.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_3")]
-    AdministrativeAreaLevel3,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel3 { get; } = new("administrative_area_level_3");
 
     /// <summary>
     /// Administrative Area Level 4.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_4")]
-    AdministrativeAreaLevel4,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel4 { get; } = new("administrative_area_level_4");
 
     /// <summary>
     /// Administrative Area Level 5.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_5")]
-    AdministrativeAreaLevel5,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel5 { get; } = new("administrative_area_level_5");
 
     /// <summary>
     /// Administrative Area Level 6.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_6")]
-    AdministrativeAreaLevel6,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel6 { get; } = new("administrative_area_level_6");
 
     /// <summary>
     /// Administrative Area Level 7.
     /// </summary>
-    [EnumMember(Value = "administrative_area_level_7")]
-    AdministrativeAreaLevel7,
+    public static PlaceLocationTypeAb AdministrativeAreaLevel7 { get; } = new("administrative_area_level_7");
 
     /// <summary>
     /// Archipelago.
     /// </summary>
-    [EnumMember(Value = "archipelago")]
-    Archipelago,
+    public static PlaceLocationTypeAb Archipelago { get; } = new("archipelago");
 
     /// <summary>
     /// Colloquial Area.
     /// </summary>
-    [EnumMember(Value = "colloquial_area")]
-    ColloquialArea,
+    public static PlaceLocationTypeAb ColloquialArea { get; } = new("colloquial_area");
 
     /// <summary>
     /// Continent.
     /// </summary>
-    [EnumMember(Value = "continent")]
-    Continent,
+    public static PlaceLocationTypeAb Continent { get; } = new("continent");
 
     /// <summary>
     /// Establishment.
     /// </summary>
-    [EnumMember(Value = "establishment")]
-    Establishment,
+    public static PlaceLocationTypeAb Establishment { get; } = new("establishment");
 
     /// <summary>
     /// Finance.
     /// </summary>
-    [EnumMember(Value = "finance")]
-    Finance,
+    public static PlaceLocationTypeAb Finance { get; } = new("finance");
 
     /// <summary>
     /// Floor.
     /// </summary>
-    [EnumMember(Value = "floor")]
-    Floor,
+    public static PlaceLocationTypeAb Floor { get; } = new("floor");
 
     /// <summary>
     /// Food.
     /// </summary>
-    [EnumMember(Value = "food")]
-    Food,
+    public static PlaceLocationTypeAb Food { get; } = new("food");
 
     /// <summary>
     /// General Contractor.
     /// </summary>
-    [EnumMember(Value = "general_contractor")]
-    GeneralContractor,
+    public static PlaceLocationTypeAb GeneralContractor { get; } = new("general_contractor");
 
     /// <summary>
     /// Geocode.
     /// </summary>
-    [EnumMember(Value = "geocode")]
-    Geocode,
+    public static PlaceLocationTypeAb Geocode { get; } = new("geocode");
 
     /// <summary>
     /// Health.
     /// </summary>
-    [EnumMember(Value = "health")]
-    Health,
+    public static PlaceLocationTypeAb Health { get; } = new("health");
 
     /// <summary>
     /// Intersection.
     /// </summary>
-    [EnumMember(Value = "intersection")]
-    Intersection,
+    public static PlaceLocationTypeAb Intersection { get; } = new("intersection");
 
     /// <summary>
     /// Landmark.
     /// </summary>
-    [EnumMember(Value = "landmark")]
-    Landmark,
+    public static PlaceLocationTypeAb Landmark { get; } = new("landmark");
 
     /// <summary>
     /// Natural Feature.
     /// </summary>
-    [EnumMember(Value = "natural_feature")]
-    NaturalFeature,
+    public static PlaceLocationTypeAb NaturalFeature { get; } = new("natural_feature");
 
     /// <summary>
     /// Neighborhood.
     /// </summary>
-    [EnumMember(Value = "neighborhood")]
-    Neighborhood,
+    public static PlaceLocationTypeAb Neighborhood { get; } = new("neighborhood");
 
     /// <summary>
     /// Place of Worship.
     /// </summary>
-    [EnumMember(Value = "place_of_worship")]
-    PlaceOfWorship,
+    public static PlaceLocationTypeAb PlaceOfWorship { get; } = new("place_of_worship");
 
     /// <summary>
     /// Plus Code.
     /// </summary>
-    [EnumMember(Value = "plus_code")]
-    PlusCode,
+    public static PlaceLocationTypeAb PlusCode { get; } = new("plus_code");
 
     /// <summary>
     /// Point of Interest.
     /// </summary>
-    [EnumMember(Value = "point_of_interest")]
-    PointOfInterest,
+    public static PlaceLocationTypeAb PointOfInterest { get; } = new("point_of_interest");
 
     /// <summary>
     /// Political.
     /// </summary>
-    [EnumMember(Value = "political")]
-    Political,
+    public static PlaceLocationTypeAb Political { get; } = new("political");
 
     /// <summary>
     /// Post Box.
     /// </summary>
-    [EnumMember(Value = "post_box")]
-    PostBox,
+    public static PlaceLocationTypeAb PostBox { get; } = new("post_box");
 
     /// <summary>
     /// Postal Code Prefix.
     /// </summary>
-    [EnumMember(Value = "postal_code_prefix")]
-    PostalCodePrefix,
+    public static PlaceLocationTypeAb PostalCodePrefix { get; } = new("postal_code_prefix");
 
     /// <summary>
     /// Postal Code Suffix.
     /// </summary>
-    [EnumMember(Value = "postal_code_suffix")]
-    PostalCodeSuffix,
+    public static PlaceLocationTypeAb PostalCodeSuffix { get; } = new("postal_code_suffix");
 
     /// <summary>
     /// Postal Town.
     /// </summary>
-    [EnumMember(Value = "postal_town")]
-    PostalTown,
+    public static PlaceLocationTypeAb PostalTown { get; } = new("postal_town");
 
     /// <summary>
     /// Premise.
     /// </summary>
-    [EnumMember(Value = "premise")]
-    Premise,
+    public static PlaceLocationTypeAb Premise { get; } = new("premise");
 
     /// <summary>
     /// Room.
     /// </summary>
-    [EnumMember(Value = "room")]
-    Room,
+    public static PlaceLocationTypeAb Room { get; } = new("room");
 
     /// <summary>
     /// Route.
     /// </summary>
-    [EnumMember(Value = "route")]
-    Route,
+    public static PlaceLocationTypeAb Route { get; } = new("route");
 
     /// <summary>
     /// Street Address.
     /// </summary>
-    [EnumMember(Value = "street_address")]
-    StreetAddress,
+    public static PlaceLocationTypeAb StreetAddress { get; } = new("street_address");
 
     /// <summary>
     /// Street Number.
     /// </summary>
-    [EnumMember(Value = "street_number")]
-    StreetNumber,
+    public static PlaceLocationTypeAb StreetNumber { get; } = new("street_number");
 
     /// <summary>
     /// Sublocality.
     /// </summary>
-    [EnumMember(Value = "sublocality")]
-    Sublocality,
+    public static PlaceLocationTypeAb Sublocality { get; } = new("sublocality");
 
     /// <summary>
     /// Sublocality Level 1.
     /// </summary>
-    [EnumMember(Value = "sublocality_level_1")]
-    SublocalityLevel1,
+    public static PlaceLocationTypeAb SublocalityLevel1 { get; } = new("sublocality_level_1");
 
     /// <summary>
     /// Sublocality Level 2.
     /// </summary>
-    [EnumMember(Value = "sublocality_level_2")]
-    SublocalityLevel2,
+    public static PlaceLocationTypeAb SublocalityLevel2 { get; } = new("sublocality_level_2");
 
     /// <summary>
     /// Sublocality Level 3.
     /// </summary>
-    [EnumMember(Value = "sublocality_level_3")]
-    SublocalityLevel3,
+    public static PlaceLocationTypeAb SublocalityLevel3 { get; } = new("sublocality_level_3");
 
     /// <summary>
     /// Sublocality Level 4.
     /// </summary>
-    [EnumMember(Value = "sublocality_level_4")]
-    SublocalityLevel4,
+    public static PlaceLocationTypeAb SublocalityLevel4 { get; } = new("sublocality_level_4");
 
     /// <summary>
     /// Sublocality Level 5.
     /// </summary>
-    [EnumMember(Value = "sublocality_level_5")]
-    SublocalityLevel5,
+    public static PlaceLocationTypeAb SublocalityLevel5 { get; } = new("sublocality_level_5");
 
     /// <summary>
     /// Subpremise.
     /// </summary>
-    [EnumMember(Value = "subpremise")]
-    Subpremise,
+    public static PlaceLocationTypeAb Subpremise { get; } = new("subpremise");
 
     /// <summary>
     /// Town Square.
     /// </summary>
-    [EnumMember(Value = "town_square")]
-    TownSquare,
+    public static PlaceLocationTypeAb TownSquare { get; } = new("town_square");
 
     /// <summary>
     /// Ebike Charging Station.
     /// </summary>
-    [EnumMember(Value = "ebike_charging_station")]
-    EbikeChargingStation,
+    public static PlaceLocationTypeAb EbikeChargingStation { get; } = new("ebike_charging_station");
 
     /// <summary>
     /// Parking Garage.
     /// </summary>
-    [EnumMember(Value = "parking_garage")]
-    ParkingGarage,
+    public static PlaceLocationTypeAb ParkingGarage { get; } = new("parking_garage");
 
     /// <summary>
     /// Parking Lot.
     /// </summary>
-    [EnumMember(Value = "parking_lot")]
-    ParkingLot,
+    public static PlaceLocationTypeAb ParkingLot { get; } = new("parking_lot");
 
     /// <summary>
     /// Tire Shop.
     /// </summary>
-    [EnumMember(Value = "tire_shop")]
-    TireShop,
+    public static PlaceLocationTypeAb TireShop { get; } = new("tire_shop");
 
     /// <summary>
     /// Truck Dealer.
     /// </summary>
-    [EnumMember(Value = "truck_dealer")]
-    TruckDealer,
+    public static PlaceLocationTypeAb TruckDealer { get; } = new("truck_dealer");
 
     /// <summary>
     /// Business Center.
     /// </summary>
-    [EnumMember(Value = "business_center")]
-    BusinessCenter,
+    public static PlaceLocationTypeAb BusinessCenter { get; } = new("business_center");
 
     /// <summary>
     /// Coworking Space.
     /// </summary>
-    [EnumMember(Value = "coworking_space")]
-    CoworkingSpace,
+    public static PlaceLocationTypeAb CoworkingSpace { get; } = new("coworking_space");
 
     /// <summary>
     /// Manufacturer.
     /// </summary>
-    [EnumMember(Value = "manufacturer")]
-    Manufacturer,
+    public static PlaceLocationTypeAb Manufacturer { get; } = new("manufacturer");
 
     /// <summary>
     /// Supplier.
     /// </summary>
-    [EnumMember(Value = "supplier")]
-    Supplier,
+    public static PlaceLocationTypeAb Supplier { get; } = new("supplier");
 
     /// <summary>
     /// Television Studio.
     /// </summary>
-    [EnumMember(Value = "television_studio")]
-    TelevisionStudio,
+    public static PlaceLocationTypeAb TelevisionStudio { get; } = new("television_studio");
 
     /// <summary>
     /// Art Museum.
     /// </summary>
-    [EnumMember(Value = "art_museum")]
-    ArtMuseum,
+    public static PlaceLocationTypeAb ArtMuseum { get; } = new("art_museum");
 
     /// <summary>
     /// Castle.
     /// </summary>
-    [EnumMember(Value = "castle")]
-    Castle,
+    public static PlaceLocationTypeAb Castle { get; } = new("castle");
 
     /// <summary>
     /// Fountain.
     /// </summary>
-    [EnumMember(Value = "fountain")]
-    Fountain,
+    public static PlaceLocationTypeAb Fountain { get; } = new("fountain");
 
     /// <summary>
     /// History Museum.
     /// </summary>
-    [EnumMember(Value = "history_museum")]
-    HistoryMuseum,
+    public static PlaceLocationTypeAb HistoryMuseum { get; } = new("history_museum");
 
     /// <summary>
     /// Academic Department.
     /// </summary>
-    [EnumMember(Value = "academic_department")]
-    AcademicDepartment,
+    public static PlaceLocationTypeAb AcademicDepartment { get; } = new("academic_department");
 
     /// <summary>
     /// Educational Institution.
     /// </summary>
-    [EnumMember(Value = "educational_institution")]
-    EducationalInstitution,
+    public static PlaceLocationTypeAb EducationalInstitution { get; } = new("educational_institution");
 
     /// <summary>
     /// Research Institute.
     /// </summary>
-    [EnumMember(Value = "research_institute")]
-    ResearchInstitute,
+    public static PlaceLocationTypeAb ResearchInstitute { get; } = new("research_institute");
 
     /// <summary>
     /// City Park.
     /// </summary>
-    [EnumMember(Value = "city_park")]
-    CityPark,
+    public static PlaceLocationTypeAb CityPark { get; } = new("city_park");
 
     /// <summary>
     /// Go Karting Venue.
     /// </summary>
-    [EnumMember(Value = "go_karting_venue")]
-    GoKartingVenue,
+    public static PlaceLocationTypeAb GoKartingVenue { get; } = new("go_karting_venue");
 
     /// <summary>
     /// Indoor Playground.
     /// </summary>
-    [EnumMember(Value = "indoor_playground")]
-    IndoorPlayground,
+    public static PlaceLocationTypeAb IndoorPlayground { get; } = new("indoor_playground");
 
     /// <summary>
     /// Live Music Venue.
     /// </summary>
-    [EnumMember(Value = "live_music_venue")]
-    LiveMusicVenue,
+    public static PlaceLocationTypeAb LiveMusicVenue { get; } = new("live_music_venue");
 
     /// <summary>
     /// Miniature Golf Course.
     /// </summary>
-    [EnumMember(Value = "miniature_golf_course")]
-    MiniatureGolfCourse,
+    public static PlaceLocationTypeAb MiniatureGolfCourse { get; } = new("miniature_golf_course");
 
     /// <summary>
     /// Paintball Center.
     /// </summary>
-    [EnumMember(Value = "paintball_center")]
-    PaintballCenter,
+    public static PlaceLocationTypeAb PaintballCenter { get; } = new("paintball_center");
 
     /// <summary>
     /// Vineyard.
     /// </summary>
-    [EnumMember(Value = "vineyard")]
-    Vineyard,
+    public static PlaceLocationTypeAb Vineyard { get; } = new("vineyard");
 
     /// <summary>
     /// Argentinian Restaurant.
     /// </summary>
-    [EnumMember(Value = "argentinian_restaurant")]
-    ArgentinianRestaurant,
+    public static PlaceLocationTypeAb ArgentinianRestaurant { get; } = new("argentinian_restaurant");
 
     /// <summary>
     /// Asian Fusion Restaurant.
     /// </summary>
-    [EnumMember(Value = "asian_fusion_restaurant")]
-    AsianFusionRestaurant,
+    public static PlaceLocationTypeAb AsianFusionRestaurant { get; } = new("asian_fusion_restaurant");
 
     /// <summary>
     /// Australian Restaurant.
     /// </summary>
-    [EnumMember(Value = "australian_restaurant")]
-    AustralianRestaurant,
+    public static PlaceLocationTypeAb AustralianRestaurant { get; } = new("australian_restaurant");
 
     /// <summary>
     /// Austrian Restaurant.
     /// </summary>
-    [EnumMember(Value = "austrian_restaurant")]
-    AustrianRestaurant,
+    public static PlaceLocationTypeAb AustrianRestaurant { get; } = new("austrian_restaurant");
 
     /// <summary>
     /// Bangladeshi Restaurant.
     /// </summary>
-    [EnumMember(Value = "bangladeshi_restaurant")]
-    BangladeshiRestaurant,
+    public static PlaceLocationTypeAb BangladeshiRestaurant { get; } = new("bangladeshi_restaurant");
 
     /// <summary>
     /// Basque Restaurant.
     /// </summary>
-    [EnumMember(Value = "basque_restaurant")]
-    BasqueRestaurant,
+    public static PlaceLocationTypeAb BasqueRestaurant { get; } = new("basque_restaurant");
 
     /// <summary>
     /// Bavarian Restaurant.
     /// </summary>
-    [EnumMember(Value = "bavarian_restaurant")]
-    BavarianRestaurant,
+    public static PlaceLocationTypeAb BavarianRestaurant { get; } = new("bavarian_restaurant");
 
     /// <summary>
     /// Beer Garden.
     /// </summary>
-    [EnumMember(Value = "beer_garden")]
-    BeerGarden,
+    public static PlaceLocationTypeAb BeerGarden { get; } = new("beer_garden");
 
     /// <summary>
     /// Belgian Restaurant.
     /// </summary>
-    [EnumMember(Value = "belgian_restaurant")]
-    BelgianRestaurant,
+    public static PlaceLocationTypeAb BelgianRestaurant { get; } = new("belgian_restaurant");
 
     /// <summary>
     /// Bistro.
     /// </summary>
-    [EnumMember(Value = "bistro")]
-    Bistro,
+    public static PlaceLocationTypeAb Bistro { get; } = new("bistro");
 
     /// <summary>
     /// Brewery.
     /// </summary>
-    [EnumMember(Value = "brewery")]
-    Brewery,
+    public static PlaceLocationTypeAb Brewery { get; } = new("brewery");
 
     /// <summary>
     /// Brewpub.
     /// </summary>
-    [EnumMember(Value = "brewpub")]
-    Brewpub,
+    public static PlaceLocationTypeAb Brewpub { get; } = new("brewpub");
 
     /// <summary>
     /// British Restaurant.
     /// </summary>
-    [EnumMember(Value = "british_restaurant")]
-    BritishRestaurant,
+    public static PlaceLocationTypeAb BritishRestaurant { get; } = new("british_restaurant");
 
     /// <summary>
     /// Burmese Restaurant.
     /// </summary>
-    [EnumMember(Value = "burmese_restaurant")]
-    BurmeseRestaurant,
+    public static PlaceLocationTypeAb BurmeseRestaurant { get; } = new("burmese_restaurant");
 
     /// <summary>
     /// Burrito Restaurant.
     /// </summary>
-    [EnumMember(Value = "burrito_restaurant")]
-    BurritoRestaurant,
+    public static PlaceLocationTypeAb BurritoRestaurant { get; } = new("burrito_restaurant");
 
     /// <summary>
     /// Cajun Restaurant.
     /// </summary>
-    [EnumMember(Value = "cajun_restaurant")]
-    CajunRestaurant,
+    public static PlaceLocationTypeAb CajunRestaurant { get; } = new("cajun_restaurant");
 
     /// <summary>
     /// Cake Shop.
     /// </summary>
-    [EnumMember(Value = "cake_shop")]
-    CakeShop,
+    public static PlaceLocationTypeAb CakeShop { get; } = new("cake_shop");
 
     /// <summary>
     /// Californian Restaurant.
     /// </summary>
-    [EnumMember(Value = "californian_restaurant")]
-    CalifornianRestaurant,
+    public static PlaceLocationTypeAb CalifornianRestaurant { get; } = new("californian_restaurant");
 
     /// <summary>
     /// Cambodian Restaurant.
     /// </summary>
-    [EnumMember(Value = "cambodian_restaurant")]
-    CambodianRestaurant,
+    public static PlaceLocationTypeAb CambodianRestaurant { get; } = new("cambodian_restaurant");
 
     /// <summary>
     /// Cantonese Restaurant.
     /// </summary>
-    [EnumMember(Value = "cantonese_restaurant")]
-    CantoneseRestaurant,
+    public static PlaceLocationTypeAb CantoneseRestaurant { get; } = new("cantonese_restaurant");
 
     /// <summary>
     /// Caribbean Restaurant.
     /// </summary>
-    [EnumMember(Value = "caribbean_restaurant")]
-    CaribbeanRestaurant,
+    public static PlaceLocationTypeAb CaribbeanRestaurant { get; } = new("caribbean_restaurant");
 
     /// <summary>
     /// Chicken Restaurant.
     /// </summary>
-    [EnumMember(Value = "chicken_restaurant")]
-    ChickenRestaurant,
+    public static PlaceLocationTypeAb ChickenRestaurant { get; } = new("chicken_restaurant");
 
     /// <summary>
     /// Chicken Wings Restaurant.
     /// </summary>
-    [EnumMember(Value = "chicken_wings_restaurant")]
-    ChickenWingsRestaurant,
+    public static PlaceLocationTypeAb ChickenWingsRestaurant { get; } = new("chicken_wings_restaurant");
 
     /// <summary>
     /// Chilean Restaurant.
     /// </summary>
-    [EnumMember(Value = "chilean_restaurant")]
-    ChileanRestaurant,
+    public static PlaceLocationTypeAb ChileanRestaurant { get; } = new("chilean_restaurant");
 
     /// <summary>
     /// Chinese Noodle Restaurant.
     /// </summary>
-    [EnumMember(Value = "chinese_noodle_restaurant")]
-    ChineseNoodleRestaurant,
+    public static PlaceLocationTypeAb ChineseNoodleRestaurant { get; } = new("chinese_noodle_restaurant");
 
     /// <summary>
     /// Cocktail Bar.
     /// </summary>
-    [EnumMember(Value = "cocktail_bar")]
-    CocktailBar,
+    public static PlaceLocationTypeAb CocktailBar { get; } = new("cocktail_bar");
 
     /// <summary>
     /// Coffee Roastery.
     /// </summary>
-    [EnumMember(Value = "coffee_roastery")]
-    CoffeeRoastery,
+    public static PlaceLocationTypeAb CoffeeRoastery { get; } = new("coffee_roastery");
 
     /// <summary>
     /// Coffee Stand.
     /// </summary>
-    [EnumMember(Value = "coffee_stand")]
-    CoffeeStand,
+    public static PlaceLocationTypeAb CoffeeStand { get; } = new("coffee_stand");
 
     /// <summary>
     /// Colombian Restaurant.
     /// </summary>
-    [EnumMember(Value = "colombian_restaurant")]
-    ColombianRestaurant,
+    public static PlaceLocationTypeAb ColombianRestaurant { get; } = new("colombian_restaurant");
 
     /// <summary>
     /// Croatian Restaurant.
     /// </summary>
-    [EnumMember(Value = "croatian_restaurant")]
-    CroatianRestaurant,
+    public static PlaceLocationTypeAb CroatianRestaurant { get; } = new("croatian_restaurant");
 
     /// <summary>
     /// Cuban Restaurant.
     /// </summary>
-    [EnumMember(Value = "cuban_restaurant")]
-    CubanRestaurant,
+    public static PlaceLocationTypeAb CubanRestaurant { get; } = new("cuban_restaurant");
 
     /// <summary>
     /// Czech Restaurant.
     /// </summary>
-    [EnumMember(Value = "czech_restaurant")]
-    CzechRestaurant,
+    public static PlaceLocationTypeAb CzechRestaurant { get; } = new("czech_restaurant");
 
     /// <summary>
     /// Danish Restaurant.
     /// </summary>
-    [EnumMember(Value = "danish_restaurant")]
-    DanishRestaurant,
+    public static PlaceLocationTypeAb DanishRestaurant { get; } = new("danish_restaurant");
 
     /// <summary>
     /// Dim Sum Restaurant.
     /// </summary>
-    [EnumMember(Value = "dim_sum_restaurant")]
-    DimSumRestaurant,
+    public static PlaceLocationTypeAb DimSumRestaurant { get; } = new("dim_sum_restaurant");
 
     /// <summary>
     /// Dumpling Restaurant.
     /// </summary>
-    [EnumMember(Value = "dumpling_restaurant")]
-    DumplingRestaurant,
+    public static PlaceLocationTypeAb DumplingRestaurant { get; } = new("dumpling_restaurant");
 
     /// <summary>
     /// Dutch Restaurant.
     /// </summary>
-    [EnumMember(Value = "dutch_restaurant")]
-    DutchRestaurant,
+    public static PlaceLocationTypeAb DutchRestaurant { get; } = new("dutch_restaurant");
 
     /// <summary>
     /// Eastern European Restaurant.
     /// </summary>
-    [EnumMember(Value = "eastern_european_restaurant")]
-    EasternEuropeanRestaurant,
+    public static PlaceLocationTypeAb EasternEuropeanRestaurant { get; } = new("eastern_european_restaurant");
 
     /// <summary>
     /// Ethiopian Restaurant.
     /// </summary>
-    [EnumMember(Value = "ethiopian_restaurant")]
-    EthiopianRestaurant,
+    public static PlaceLocationTypeAb EthiopianRestaurant { get; } = new("ethiopian_restaurant");
 
     /// <summary>
     /// European Restaurant.
     /// </summary>
-    [EnumMember(Value = "european_restaurant")]
-    EuropeanRestaurant,
+    public static PlaceLocationTypeAb EuropeanRestaurant { get; } = new("european_restaurant");
 
     /// <summary>
     /// Falafel Restaurant.
     /// </summary>
-    [EnumMember(Value = "falafel_restaurant")]
-    FalafelRestaurant,
+    public static PlaceLocationTypeAb FalafelRestaurant { get; } = new("falafel_restaurant");
 
     /// <summary>
     /// Family Restaurant.
     /// </summary>
-    [EnumMember(Value = "family_restaurant")]
-    FamilyRestaurant,
+    public static PlaceLocationTypeAb FamilyRestaurant { get; } = new("family_restaurant");
 
     /// <summary>
     /// Filipino Restaurant.
     /// </summary>
-    [EnumMember(Value = "filipino_restaurant")]
-    FilipinoRestaurant,
+    public static PlaceLocationTypeAb FilipinoRestaurant { get; } = new("filipino_restaurant");
 
     /// <summary>
     /// Fish And Chips Restaurant.
     /// </summary>
-    [EnumMember(Value = "fish_and_chips_restaurant")]
-    FishAndChipsRestaurant,
+    public static PlaceLocationTypeAb FishAndChipsRestaurant { get; } = new("fish_and_chips_restaurant");
 
     /// <summary>
     /// Fondue Restaurant.
     /// </summary>
-    [EnumMember(Value = "fondue_restaurant")]
-    FondueRestaurant,
+    public static PlaceLocationTypeAb FondueRestaurant { get; } = new("fondue_restaurant");
 
     /// <summary>
     /// Fusion Restaurant.
     /// </summary>
-    [EnumMember(Value = "fusion_restaurant")]
-    FusionRestaurant,
+    public static PlaceLocationTypeAb FusionRestaurant { get; } = new("fusion_restaurant");
 
     /// <summary>
     /// Gastropub.
     /// </summary>
-    [EnumMember(Value = "gastropub")]
-    Gastropub,
+    public static PlaceLocationTypeAb Gastropub { get; } = new("gastropub");
 
     /// <summary>
     /// German Restaurant.
     /// </summary>
-    [EnumMember(Value = "german_restaurant")]
-    GermanRestaurant,
+    public static PlaceLocationTypeAb GermanRestaurant { get; } = new("german_restaurant");
 
     /// <summary>
     /// Gyro Restaurant.
     /// </summary>
-    [EnumMember(Value = "gyro_restaurant")]
-    GyroRestaurant,
+    public static PlaceLocationTypeAb GyroRestaurant { get; } = new("gyro_restaurant");
 
     /// <summary>
     /// Halal Restaurant.
     /// </summary>
-    [EnumMember(Value = "halal_restaurant")]
-    HalalRestaurant,
+    public static PlaceLocationTypeAb HalalRestaurant { get; } = new("halal_restaurant");
 
     /// <summary>
     /// Hawaiian Restaurant.
     /// </summary>
-    [EnumMember(Value = "hawaiian_restaurant")]
-    HawaiianRestaurant,
+    public static PlaceLocationTypeAb HawaiianRestaurant { get; } = new("hawaiian_restaurant");
 
     /// <summary>
     /// Hookah Bar.
     /// </summary>
-    [EnumMember(Value = "hookah_bar")]
-    HookahBar,
+    public static PlaceLocationTypeAb HookahBar { get; } = new("hookah_bar");
 
     /// <summary>
     /// Hot Dog Restaurant.
     /// </summary>
-    [EnumMember(Value = "hot_dog_restaurant")]
-    HotDogRestaurant,
+    public static PlaceLocationTypeAb HotDogRestaurant { get; } = new("hot_dog_restaurant");
 
     /// <summary>
     /// Hot Dog Stand.
     /// </summary>
-    [EnumMember(Value = "hot_dog_stand")]
-    HotDogStand,
+    public static PlaceLocationTypeAb HotDogStand { get; } = new("hot_dog_stand");
 
     /// <summary>
     /// Hot Pot Restaurant.
     /// </summary>
-    [EnumMember(Value = "hot_pot_restaurant")]
-    HotPotRestaurant,
+    public static PlaceLocationTypeAb HotPotRestaurant { get; } = new("hot_pot_restaurant");
 
     /// <summary>
     /// Hungarian Restaurant.
     /// </summary>
-    [EnumMember(Value = "hungarian_restaurant")]
-    HungarianRestaurant,
+    public static PlaceLocationTypeAb HungarianRestaurant { get; } = new("hungarian_restaurant");
 
     /// <summary>
     /// Irish Pub.
     /// </summary>
-    [EnumMember(Value = "irish_pub")]
-    IrishPub,
+    public static PlaceLocationTypeAb IrishPub { get; } = new("irish_pub");
 
     /// <summary>
     /// Irish Restaurant.
     /// </summary>
-    [EnumMember(Value = "irish_restaurant")]
-    IrishRestaurant,
+    public static PlaceLocationTypeAb IrishRestaurant { get; } = new("irish_restaurant");
 
     /// <summary>
     /// Israeli Restaurant.
     /// </summary>
-    [EnumMember(Value = "israeli_restaurant")]
-    IsraeliRestaurant,
+    public static PlaceLocationTypeAb IsraeliRestaurant { get; } = new("israeli_restaurant");
 
     /// <summary>
     /// Japanese Curry Restaurant.
     /// </summary>
-    [EnumMember(Value = "japanese_curry_restaurant")]
-    JapaneseCurryRestaurant,
+    public static PlaceLocationTypeAb JapaneseCurryRestaurant { get; } = new("japanese_curry_restaurant");
 
     /// <summary>
     /// Japanese Izakaya Restaurant.
     /// </summary>
-    [EnumMember(Value = "japanese_izakaya_restaurant")]
-    JapaneseIzakayaRestaurant,
+    public static PlaceLocationTypeAb JapaneseIzakayaRestaurant { get; } = new("japanese_izakaya_restaurant");
 
     /// <summary>
     /// Kebab Shop.
     /// </summary>
-    [EnumMember(Value = "kebab_shop")]
-    KebabShop,
+    public static PlaceLocationTypeAb KebabShop { get; } = new("kebab_shop");
 
     /// <summary>
     /// Korean Barbecue Restaurant.
     /// </summary>
-    [EnumMember(Value = "korean_barbecue_restaurant")]
-    KoreanBarbecueRestaurant,
+    public static PlaceLocationTypeAb KoreanBarbecueRestaurant { get; } = new("korean_barbecue_restaurant");
 
     /// <summary>
     /// Latin American Restaurant.
     /// </summary>
-    [EnumMember(Value = "latin_american_restaurant")]
-    LatinAmericanRestaurant,
+    public static PlaceLocationTypeAb LatinAmericanRestaurant { get; } = new("latin_american_restaurant");
 
     /// <summary>
     /// Lounge Bar.
     /// </summary>
-    [EnumMember(Value = "lounge_bar")]
-    LoungeBar,
+    public static PlaceLocationTypeAb LoungeBar { get; } = new("lounge_bar");
 
     /// <summary>
     /// Malaysian Restaurant.
     /// </summary>
-    [EnumMember(Value = "malaysian_restaurant")]
-    MalaysianRestaurant,
+    public static PlaceLocationTypeAb MalaysianRestaurant { get; } = new("malaysian_restaurant");
 
     /// <summary>
     /// Mongolian Barbecue Restaurant.
     /// </summary>
-    [EnumMember(Value = "mongolian_barbecue_restaurant")]
-    MongolianBarbecueRestaurant,
+    public static PlaceLocationTypeAb MongolianBarbecueRestaurant { get; } = new("mongolian_barbecue_restaurant");
 
     /// <summary>
     /// Moroccan Restaurant.
     /// </summary>
-    [EnumMember(Value = "moroccan_restaurant")]
-    MoroccanRestaurant,
+    public static PlaceLocationTypeAb MoroccanRestaurant { get; } = new("moroccan_restaurant");
 
     /// <summary>
     /// Noodle Shop.
     /// </summary>
-    [EnumMember(Value = "noodle_shop")]
-    NoodleShop,
+    public static PlaceLocationTypeAb NoodleShop { get; } = new("noodle_shop");
 
     /// <summary>
     /// North Indian Restaurant.
     /// </summary>
-    [EnumMember(Value = "north_indian_restaurant")]
-    NorthIndianRestaurant,
+    public static PlaceLocationTypeAb NorthIndianRestaurant { get; } = new("north_indian_restaurant");
 
     /// <summary>
     /// Oyster Bar Restaurant.
     /// </summary>
-    [EnumMember(Value = "oyster_bar_restaurant")]
-    OysterBarRestaurant,
+    public static PlaceLocationTypeAb OysterBarRestaurant { get; } = new("oyster_bar_restaurant");
 
     /// <summary>
     /// Pakistani Restaurant.
     /// </summary>
-    [EnumMember(Value = "pakistani_restaurant")]
-    PakistaniRestaurant,
+    public static PlaceLocationTypeAb PakistaniRestaurant { get; } = new("pakistani_restaurant");
 
     /// <summary>
     /// Pastry Shop.
     /// </summary>
-    [EnumMember(Value = "pastry_shop")]
-    PastryShop,
+    public static PlaceLocationTypeAb PastryShop { get; } = new("pastry_shop");
 
     /// <summary>
     /// Persian Restaurant.
     /// </summary>
-    [EnumMember(Value = "persian_restaurant")]
-    PersianRestaurant,
+    public static PlaceLocationTypeAb PersianRestaurant { get; } = new("persian_restaurant");
 
     /// <summary>
     /// Peruvian Restaurant.
     /// </summary>
-    [EnumMember(Value = "peruvian_restaurant")]
-    PeruvianRestaurant,
+    public static PlaceLocationTypeAb PeruvianRestaurant { get; } = new("peruvian_restaurant");
 
     /// <summary>
     /// Pizza Delivery.
     /// </summary>
-    [EnumMember(Value = "pizza_delivery")]
-    PizzaDelivery,
+    public static PlaceLocationTypeAb PizzaDelivery { get; } = new("pizza_delivery");
 
     /// <summary>
     /// Polish Restaurant.
     /// </summary>
-    [EnumMember(Value = "polish_restaurant")]
-    PolishRestaurant,
+    public static PlaceLocationTypeAb PolishRestaurant { get; } = new("polish_restaurant");
 
     /// <summary>
     /// Portuguese Restaurant.
     /// </summary>
-    [EnumMember(Value = "portuguese_restaurant")]
-    PortugueseRestaurant,
+    public static PlaceLocationTypeAb PortugueseRestaurant { get; } = new("portuguese_restaurant");
 
     /// <summary>
     /// Romanian Restaurant.
     /// </summary>
-    [EnumMember(Value = "romanian_restaurant")]
-    RomanianRestaurant,
+    public static PlaceLocationTypeAb RomanianRestaurant { get; } = new("romanian_restaurant");
 
     /// <summary>
     /// Russian Restaurant.
     /// </summary>
-    [EnumMember(Value = "russian_restaurant")]
-    RussianRestaurant,
+    public static PlaceLocationTypeAb RussianRestaurant { get; } = new("russian_restaurant");
 
     /// <summary>
     /// Salad Shop.
     /// </summary>
-    [EnumMember(Value = "salad_shop")]
-    SaladShop,
+    public static PlaceLocationTypeAb SaladShop { get; } = new("salad_shop");
 
     /// <summary>
     /// Scandinavian Restaurant.
     /// </summary>
-    [EnumMember(Value = "scandinavian_restaurant")]
-    ScandinavianRestaurant,
+    public static PlaceLocationTypeAb ScandinavianRestaurant { get; } = new("scandinavian_restaurant");
 
     /// <summary>
     /// Shawarma Restaurant.
     /// </summary>
-    [EnumMember(Value = "shawarma_restaurant")]
-    ShawarmaRestaurant,
+    public static PlaceLocationTypeAb ShawarmaRestaurant { get; } = new("shawarma_restaurant");
 
     /// <summary>
     /// Snack Bar.
     /// </summary>
-    [EnumMember(Value = "snack_bar")]
-    SnackBar,
+    public static PlaceLocationTypeAb SnackBar { get; } = new("snack_bar");
 
     /// <summary>
     /// Soul Food Restaurant.
     /// </summary>
-    [EnumMember(Value = "soul_food_restaurant")]
-    SoulFoodRestaurant,
+    public static PlaceLocationTypeAb SoulFoodRestaurant { get; } = new("soul_food_restaurant");
 
     /// <summary>
     /// Soup Restaurant.
     /// </summary>
-    [EnumMember(Value = "soup_restaurant")]
-    SoupRestaurant,
+    public static PlaceLocationTypeAb SoupRestaurant { get; } = new("soup_restaurant");
 
     /// <summary>
     /// South American Restaurant.
     /// </summary>
-    [EnumMember(Value = "south_american_restaurant")]
-    SouthAmericanRestaurant,
+    public static PlaceLocationTypeAb SouthAmericanRestaurant { get; } = new("south_american_restaurant");
 
     /// <summary>
     /// South Indian Restaurant.
     /// </summary>
-    [EnumMember(Value = "south_indian_restaurant")]
-    SouthIndianRestaurant,
+    public static PlaceLocationTypeAb SouthIndianRestaurant { get; } = new("south_indian_restaurant");
 
     /// <summary>
     /// Southwestern US Restaurant.
     /// </summary>
-    [EnumMember(Value = "southwestern_us_restaurant")]
-    SouthwesternUsRestaurant,
+    public static PlaceLocationTypeAb SouthwesternUsRestaurant { get; } = new("southwestern_us_restaurant");
 
     /// <summary>
     /// Sports Bar.
     /// </summary>
-    [EnumMember(Value = "sports_bar")]
-    SportsBar,
+    public static PlaceLocationTypeAb SportsBar { get; } = new("sports_bar");
 
     /// <summary>
     /// Sri Lankan Restaurant.
     /// </summary>
-    [EnumMember(Value = "sri_lankan_restaurant")]
-    SriLankanRestaurant,
+    public static PlaceLocationTypeAb SriLankanRestaurant { get; } = new("sri_lankan_restaurant");
 
     /// <summary>
     /// Swiss Restaurant.
     /// </summary>
-    [EnumMember(Value = "swiss_restaurant")]
-    SwissRestaurant,
+    public static PlaceLocationTypeAb SwissRestaurant { get; } = new("swiss_restaurant");
 
     /// <summary>
     /// Taco Restaurant.
     /// </summary>
-    [EnumMember(Value = "taco_restaurant")]
-    TacoRestaurant,
+    public static PlaceLocationTypeAb TacoRestaurant { get; } = new("taco_restaurant");
 
     /// <summary>
     /// Taiwanese Restaurant.
     /// </summary>
-    [EnumMember(Value = "taiwanese_restaurant")]
-    TaiwaneseRestaurant,
+    public static PlaceLocationTypeAb TaiwaneseRestaurant { get; } = new("taiwanese_restaurant");
 
     /// <summary>
     /// Tapas Restaurant.
     /// </summary>
-    [EnumMember(Value = "tapas_restaurant")]
-    TapasRestaurant,
+    public static PlaceLocationTypeAb TapasRestaurant { get; } = new("tapas_restaurant");
 
     /// <summary>
     /// Tex Mex Restaurant.
     /// </summary>
-    [EnumMember(Value = "tex_mex_restaurant")]
-    TexMexRestaurant,
+    public static PlaceLocationTypeAb TexMexRestaurant { get; } = new("tex_mex_restaurant");
 
     /// <summary>
     /// Tibetan Restaurant.
     /// </summary>
-    [EnumMember(Value = "tibetan_restaurant")]
-    TibetanRestaurant,
+    public static PlaceLocationTypeAb TibetanRestaurant { get; } = new("tibetan_restaurant");
 
     /// <summary>
     /// Tonkatsu Restaurant.
     /// </summary>
-    [EnumMember(Value = "tonkatsu_restaurant")]
-    TonkatsuRestaurant,
+    public static PlaceLocationTypeAb TonkatsuRestaurant { get; } = new("tonkatsu_restaurant");
 
     /// <summary>
     /// Ukrainian Restaurant.
     /// </summary>
-    [EnumMember(Value = "ukrainian_restaurant")]
-    UkrainianRestaurant,
+    public static PlaceLocationTypeAb UkrainianRestaurant { get; } = new("ukrainian_restaurant");
 
     /// <summary>
     /// Western Restaurant.
     /// </summary>
-    [EnumMember(Value = "western_restaurant")]
-    WesternRestaurant,
+    public static PlaceLocationTypeAb WesternRestaurant { get; } = new("western_restaurant");
 
     /// <summary>
     /// Winery.
     /// </summary>
-    [EnumMember(Value = "winery")]
-    Winery,
+    public static PlaceLocationTypeAb Winery { get; } = new("winery");
 
     /// <summary>
     /// Yakiniku Restaurant.
     /// </summary>
-    [EnumMember(Value = "yakiniku_restaurant")]
-    YakinikuRestaurant,
+    public static PlaceLocationTypeAb YakinikuRestaurant { get; } = new("yakiniku_restaurant");
 
     /// <summary>
     /// Yakitori Restaurant.
     /// </summary>
-    [EnumMember(Value = "yakitori_restaurant")]
-    YakitoriRestaurant,
+    public static PlaceLocationTypeAb YakitoriRestaurant { get; } = new("yakitori_restaurant");
 
     /// <summary>
     /// General Hospital.
     /// </summary>
-    [EnumMember(Value = "general_hospital")]
-    GeneralHospital,
+    public static PlaceLocationTypeAb GeneralHospital { get; } = new("general_hospital");
 
     /// <summary>
     /// Massage Spa.
     /// </summary>
-    [EnumMember(Value = "massage_spa")]
-    MassageSpa,
+    public static PlaceLocationTypeAb MassageSpa { get; } = new("massage_spa");
 
     /// <summary>
     /// Medical Center.
     /// </summary>
-    [EnumMember(Value = "medical_center")]
-    MedicalCenter,
+    public static PlaceLocationTypeAb MedicalCenter { get; } = new("medical_center");
 
     /// <summary>
     /// Medical Clinic.
     /// </summary>
-    [EnumMember(Value = "medical_clinic")]
-    MedicalClinic,
+    public static PlaceLocationTypeAb MedicalClinic { get; } = new("medical_clinic");
 
     /// <summary>
     /// Island.
     /// </summary>
-    [EnumMember(Value = "island")]
-    Island,
+    public static PlaceLocationTypeAb Island { get; } = new("island");
 
     /// <summary>
     /// Lake.
     /// </summary>
-    [EnumMember(Value = "lake")]
-    Lake,
+    public static PlaceLocationTypeAb Lake { get; } = new("lake");
 
     /// <summary>
     /// Mountain Peak.
     /// </summary>
-    [EnumMember(Value = "mountain_peak")]
-    MountainPeak,
+    public static PlaceLocationTypeAb MountainPeak { get; } = new("mountain_peak");
 
     /// <summary>
     /// Nature Preserve.
     /// </summary>
-    [EnumMember(Value = "nature_preserve")]
-    NaturePreserve,
+    public static PlaceLocationTypeAb NaturePreserve { get; } = new("nature_preserve");
 
     /// <summary>
     /// River.
     /// </summary>
-    [EnumMember(Value = "river")]
-    River,
+    public static PlaceLocationTypeAb River { get; } = new("river");
 
     /// <summary>
     /// Scenic Spot.
     /// </summary>
-    [EnumMember(Value = "scenic_spot")]
-    ScenicSpot,
+    public static PlaceLocationTypeAb ScenicSpot { get; } = new("scenic_spot");
 
     /// <summary>
     /// Woods.
     /// </summary>
-    [EnumMember(Value = "woods")]
-    Woods,
+    public static PlaceLocationTypeAb Woods { get; } = new("woods");
 
     /// <summary>
     /// Buddhist Temple.
     /// </summary>
-    [EnumMember(Value = "buddhist_temple")]
-    BuddhistTemple,
+    public static PlaceLocationTypeAb BuddhistTemple { get; } = new("buddhist_temple");
 
     /// <summary>
     /// Shinto Shrine.
     /// </summary>
-    [EnumMember(Value = "shinto_shrine")]
-    ShintoShrine,
+    public static PlaceLocationTypeAb ShintoShrine { get; } = new("shinto_shrine");
 
     /// <summary>
     /// Aircraft Rental Service.
     /// </summary>
-    [EnumMember(Value = "aircraft_rental_service")]
-    AircraftRentalService,
+    public static PlaceLocationTypeAb AircraftRentalService { get; } = new("aircraft_rental_service");
 
     /// <summary>
     /// Association Or Organization.
     /// </summary>
-    [EnumMember(Value = "association_or_organization")]
-    AssociationOrOrganization,
+    public static PlaceLocationTypeAb AssociationOrOrganization { get; } = new("association_or_organization");
 
     /// <summary>
     /// Chauffeur Service.
     /// </summary>
-    [EnumMember(Value = "chauffeur_service")]
-    ChauffeurService,
+    public static PlaceLocationTypeAb ChauffeurService { get; } = new("chauffeur_service");
 
     /// <summary>
     /// Employment Agency.
     /// </summary>
-    [EnumMember(Value = "employment_agency")]
-    EmploymentAgency,
+    public static PlaceLocationTypeAb EmploymentAgency { get; } = new("employment_agency");
 
     /// <summary>
     /// Marketing Consultant.
     /// </summary>
-    [EnumMember(Value = "marketing_consultant")]
-    MarketingConsultant,
+    public static PlaceLocationTypeAb MarketingConsultant { get; } = new("marketing_consultant");
 
     /// <summary>
     /// Non Profit Organization.
     /// </summary>
-    [EnumMember(Value = "non_profit_organization")]
-    NonProfitOrganization,
+    public static PlaceLocationTypeAb NonProfitOrganization { get; } = new("non_profit_organization");
 
     /// <summary>
     /// Pet Boarding Service.
     /// </summary>
-    [EnumMember(Value = "pet_boarding_service")]
-    PetBoardingService,
+    public static PlaceLocationTypeAb PetBoardingService { get; } = new("pet_boarding_service");
 
     /// <summary>
     /// Pet Care.
     /// </summary>
-    [EnumMember(Value = "pet_care")]
-    PetCare,
+    public static PlaceLocationTypeAb PetCare { get; } = new("pet_care");
 
     /// <summary>
     /// Service.
     /// </summary>
-    [EnumMember(Value = "service")]
-    Service,
+    public static PlaceLocationTypeAb Service { get; } = new("service");
 
     /// <summary>
     /// Shipping Service.
     /// </summary>
-    [EnumMember(Value = "shipping_service")]
-    ShippingService,
+    public static PlaceLocationTypeAb ShippingService { get; } = new("shipping_service");
 
     /// <summary>
     /// Building Materials Store.
     /// </summary>
-    [EnumMember(Value = "building_materials_store")]
-    BuildingMaterialsStore,
+    public static PlaceLocationTypeAb BuildingMaterialsStore { get; } = new("building_materials_store");
 
     /// <summary>
     /// Cosmetics Store.
     /// </summary>
-    [EnumMember(Value = "cosmetics_store")]
-    CosmeticsStore,
+    public static PlaceLocationTypeAb CosmeticsStore { get; } = new("cosmetics_store");
 
     /// <summary>
     /// Discount Supermarket.
     /// </summary>
-    [EnumMember(Value = "discount_supermarket")]
-    DiscountSupermarket,
+    public static PlaceLocationTypeAb DiscountSupermarket { get; } = new("discount_supermarket");
 
     /// <summary>
     /// Farmers Market.
     /// </summary>
-    [EnumMember(Value = "farmers_market")]
-    FarmersMarket,
+    public static PlaceLocationTypeAb FarmersMarket { get; } = new("farmers_market");
 
     /// <summary>
     /// Flea Market.
     /// </summary>
-    [EnumMember(Value = "flea_market")]
-    FleaMarket,
+    public static PlaceLocationTypeAb FleaMarket { get; } = new("flea_market");
 
     /// <summary>
     /// Garden Center.
     /// </summary>
-    [EnumMember(Value = "garden_center")]
-    GardenCenter,
+    public static PlaceLocationTypeAb GardenCenter { get; } = new("garden_center");
 
     /// <summary>
     /// General Store.
     /// </summary>
-    [EnumMember(Value = "general_store")]
-    GeneralStore,
+    public static PlaceLocationTypeAb GeneralStore { get; } = new("general_store");
 
     /// <summary>
     /// Health Food Store.
     /// </summary>
-    [EnumMember(Value = "health_food_store")]
-    HealthFoodStore,
+    public static PlaceLocationTypeAb HealthFoodStore { get; } = new("health_food_store");
 
     /// <summary>
     /// Hypermarket.
     /// </summary>
-    [EnumMember(Value = "hypermarket")]
-    Hypermarket,
+    public static PlaceLocationTypeAb Hypermarket { get; } = new("hypermarket");
 
     /// <summary>
     /// Sportswear Store.
     /// </summary>
-    [EnumMember(Value = "sportswear_store")]
-    SportswearStore,
+    public static PlaceLocationTypeAb SportswearStore { get; } = new("sportswear_store");
 
     /// <summary>
     /// Tea Store.
     /// </summary>
-    [EnumMember(Value = "tea_store")]
-    TeaStore,
+    public static PlaceLocationTypeAb TeaStore { get; } = new("tea_store");
 
     /// <summary>
     /// Thrift Store.
     /// </summary>
-    [EnumMember(Value = "thrift_store")]
-    ThriftStore,
+    public static PlaceLocationTypeAb ThriftStore { get; } = new("thrift_store");
 
     /// <summary>
     /// Toy Store.
     /// </summary>
-    [EnumMember(Value = "toy_store")]
-    ToyStore,
+    public static PlaceLocationTypeAb ToyStore { get; } = new("toy_store");
 
     /// <summary>
     /// Womens Clothing Store.
     /// </summary>
-    [EnumMember(Value = "womens_clothing_store")]
-    WomensClothingStore,
+    public static PlaceLocationTypeAb WomensClothingStore { get; } = new("womens_clothing_store");
 
     /// <summary>
     /// Fishing Pier.
     /// </summary>
-    [EnumMember(Value = "fishing_pier")]
-    FishingPier,
+    public static PlaceLocationTypeAb FishingPier { get; } = new("fishing_pier");
 
     /// <summary>
     /// Indoor Golf Course.
     /// </summary>
-    [EnumMember(Value = "indoor_golf_course")]
-    IndoorGolfCourse,
+    public static PlaceLocationTypeAb IndoorGolfCourse { get; } = new("indoor_golf_course");
 
     /// <summary>
     /// Race Course.
     /// </summary>
-    [EnumMember(Value = "race_course")]
-    RaceCourse,
+    public static PlaceLocationTypeAb RaceCourse { get; } = new("race_course");
 
     /// <summary>
     /// Sports School.
     /// </summary>
-    [EnumMember(Value = "sports_school")]
-    SportsSchool,
+    public static PlaceLocationTypeAb SportsSchool { get; } = new("sports_school");
 
     /// <summary>
     /// Tennis Court.
     /// </summary>
-    [EnumMember(Value = "tennis_court")]
-    TennisCourt,
+    public static PlaceLocationTypeAb TennisCourt { get; } = new("tennis_court");
 
     /// <summary>
     /// Bike Sharing Station.
     /// </summary>
-    [EnumMember(Value = "bike_sharing_station")]
-    BikeSharingStation,
+    public static PlaceLocationTypeAb BikeSharingStation { get; } = new("bike_sharing_station");
 
     /// <summary>
     /// Bridge.
     /// </summary>
-    [EnumMember(Value = "bridge")]
-    Bridge,
+    public static PlaceLocationTypeAb Bridge { get; } = new("bridge");
 
     /// <summary>
     /// Ferry Service.
     /// </summary>
-    [EnumMember(Value = "ferry_service")]
-    FerryService,
+    public static PlaceLocationTypeAb FerryService { get; } = new("ferry_service");
 
     /// <summary>
     /// Taxi Service.
     /// </summary>
-    [EnumMember(Value = "taxi_service")]
-    TaxiService,
+    public static PlaceLocationTypeAb TaxiService { get; } = new("taxi_service");
 
     /// <summary>
     /// Toll Station.
     /// </summary>
-    [EnumMember(Value = "toll_station")]
-    TollStation,
+    public static PlaceLocationTypeAb TollStation { get; } = new("toll_station");
 
     /// <summary>
     /// Train Ticket Office.
     /// </summary>
-    [EnumMember(Value = "train_ticket_office")]
-    TrainTicketOffice,
+    public static PlaceLocationTypeAb TrainTicketOffice { get; } = new("train_ticket_office");
 
     /// <summary>
     /// Tram Stop.
     /// </summary>
-    [EnumMember(Value = "tram_stop")]
-    TramStop,
+    public static PlaceLocationTypeAb TramStop { get; } = new("tram_stop");
 
     /// <summary>
     /// Transit Stop.
     /// </summary>
-    [EnumMember(Value = "transit_stop")]
-    TransitStop,
+    public static PlaceLocationTypeAb TransitStop { get; } = new("transit_stop");
 
     /// <summary>
     /// Transportation Service.
     /// </summary>
-    [EnumMember(Value = "transportation_service")]
-    TransportationService
+    public static PlaceLocationTypeAb TransportationService { get; } = new("transportation_service");
+
+    /// <summary>
+    /// All known Google Places API values for <see cref="PlaceLocationTypeAb"/>.
+    /// </summary>
+    public static IReadOnlyList<PlaceLocationTypeAb> KnownValues { get; } =
+    [
+        CarDealer,
+        CarRental,
+        CarRepair,
+        CarWash,
+        ElectricVehicleChargingStation,
+        GasStation,
+        Parking,
+        RestStop,
+        CorporateOffice,
+        Farm,
+        Ranch,
+        ArtGallery,
+        ArtStudio,
+        Auditorium,
+        CulturalLandmark,
+        HistoricalPlace,
+        Monument,
+        Museum,
+        PerformingArtsTheater,
+        Sculpture,
+        Library,
+        Preschool,
+        PrimarySchool,
+        School,
+        SecondarySchool,
+        University,
+        AdventureSportsCenter,
+        Amphitheatre,
+        AmusementCenter,
+        AmusementPark,
+        Aquarium,
+        BanquetHall,
+        BarbecueArea,
+        BotanicalGarden,
+        BowlingAlley,
+        Casino,
+        ChildrensCamp,
+        ComedyClub,
+        CommunityCenter,
+        ConcertHall,
+        ConventionCenter,
+        CulturalCenter,
+        CyclingPark,
+        DanceHall,
+        DogPark,
+        EventVenue,
+        FerrisWheel,
+        Garden,
+        HikingArea,
+        HistoricalLandmark,
+        InternetCafe,
+        Karaoke,
+        Marina,
+        MovieRental,
+        MovieTheater,
+        NationalPark,
+        NightClub,
+        ObservationDeck,
+        OffRoadingArea,
+        OperaHouse,
+        Park,
+        PhilharmonicHall,
+        PicnicGround,
+        Planetarium,
+        Plaza,
+        RollerCoaster,
+        SkateboardPark,
+        StatePark,
+        TouristAttraction,
+        VideoArcade,
+        VisitorCenter,
+        WaterPark,
+        WeddingVenue,
+        WildlifePark,
+        WildlifeRefuge,
+        Zoo,
+        PublicBath,
+        PublicBathroom,
+        Stable,
+        Accounting,
+        ATM,
+        Bank,
+        AcaiShop,
+        AfghaniRestaurant,
+        AfricanRestaurant,
+        AmericanRestaurant,
+        AsianRestaurant,
+        BagelShop,
+        Bakery,
+        Bar,
+        BarAndGrill,
+        BarbecueRestaurant,
+        BrazilianRestaurant,
+        BreakfastRestaurant,
+        BrunchRestaurant,
+        BuffetRestaurant,
+        Cafe,
+        Cafeteria,
+        CandyStore,
+        CatCafe,
+        ChineseRestaurant,
+        ChocolateFactory,
+        ChocolateShop,
+        CoffeeShop,
+        Confectionery,
+        Deli,
+        DessertRestaurant,
+        DessertShop,
+        Diner,
+        DogCafe,
+        DonutShop,
+        FastFoodRestaurant,
+        FineDiningRestaurant,
+        FoodCourt,
+        FrenchRestaurant,
+        GreekRestaurant,
+        HamburgerRestaurant,
+        IceCreamShop,
+        IndianRestaurant,
+        IndonesianRestaurant,
+        ItalianRestaurant,
+        JapaneseRestaurant,
+        JuiceShop,
+        KoreanRestaurant,
+        LebaneseRestaurant,
+        MealDelivery,
+        MealTakeaway,
+        MediterraneanRestaurant,
+        MexicanRestaurant,
+        MiddleEasternRestaurant,
+        PizzaRestaurant,
+        Pub,
+        RamenRestaurant,
+        Restaurant,
+        SandwichShop,
+        SeafoodRestaurant,
+        SpanishRestaurant,
+        SteakHouse,
+        SushiRestaurant,
+        TeaHouse,
+        ThaiRestaurant,
+        TurkishRestaurant,
+        VeganRestaurant,
+        VegetarianRestaurant,
+        VietnameseRestaurant,
+        WineBar,
+        AdministrativeAreaLevel1,
+        AdministrativeAreaLevel2,
+        Country,
+        Locality,
+        PostalCode,
+        SchoolDistrict,
+        CityHall,
+        Courthouse,
+        Embassy,
+        FireStation,
+        GovernmentOffice,
+        LocalGovernmentOffice,
+        NeighborhoodPoliceStation,
+        Police,
+        PostOffice,
+        Chiropractor,
+        DentalClinic,
+        Dentist,
+        Doctor,
+        Drugstore,
+        Hospital,
+        Massage,
+        MedicalLab,
+        Pharmacy,
+        Physiotherapist,
+        Sauna,
+        SkinCareClinic,
+        Spa,
+        TanningStudio,
+        WellnessCenter,
+        YogaStudio,
+        ApartmentBuilding,
+        ApartmentComplex,
+        CondominiumComplex,
+        HousingComplex,
+        BedAndBreakfast,
+        BudgetJapaneseInn,
+        Campground,
+        CampingCabin,
+        Cottage,
+        ExtendedStayHotel,
+        Farmstay,
+        GuestHouse,
+        Hostel,
+        Hotel,
+        Inn,
+        JapaneseInn,
+        Lodging,
+        MobileHomePark,
+        Motel,
+        PrivateGuestRoom,
+        ResortHotel,
+        RvPark,
+        Beach,
+        Church,
+        HinduTemple,
+        Mosque,
+        Synagogue,
+        Astrologer,
+        BarberShop,
+        Beautician,
+        BeautySalon,
+        BodyArtService,
+        CateringService,
+        Cemetery,
+        ChildCareAgency,
+        Consultant,
+        CourierService,
+        Electrician,
+        Florist,
+        FoodDelivery,
+        FootCare,
+        FuneralHome,
+        HairCare,
+        HairSalon,
+        InsuranceAgency,
+        Laundry,
+        Lawyer,
+        Locksmith,
+        MakeupArtist,
+        MovingCompany,
+        NailSalon,
+        Painter,
+        Plumber,
+        Psychic,
+        RealEstateAgency,
+        RoofingContractor,
+        Storage,
+        SummerCampOrganizer,
+        Tailor,
+        TelecommunicationsServiceProvider,
+        TourAgency,
+        TouristInformationCenter,
+        TravelAgency,
+        VeterinaryCare,
+        AsianGroceryStore,
+        AutoPartsStore,
+        BicycleStore,
+        BookStore,
+        ButcherShop,
+        CellPhoneStore,
+        ClothingStore,
+        ConvenienceStore,
+        DepartmentStore,
+        DiscountStore,
+        ElectronicsStore,
+        FoodStore,
+        FurnitureStore,
+        GiftShop,
+        GroceryStore,
+        HardwareStore,
+        HomeGoodsStore,
+        HomeImprovementStore,
+        JewelryStore,
+        LiquorStore,
+        Market,
+        PetStore,
+        ShoeStore,
+        ShoppingMall,
+        SportingGoodsStore,
+        Store,
+        Supermarket,
+        WarehouseStore,
+        Wholesaler,
+        Arena,
+        AthleticField,
+        FishingCharter,
+        FishingPond,
+        FitnessCenter,
+        GolfCourse,
+        Gym,
+        IceSkatingRink,
+        Playground,
+        SkiResort,
+        SportsActivityLocation,
+        SportsClub,
+        SportsCoaching,
+        SportsComplex,
+        Stadium,
+        SwimmingPool,
+        Airport,
+        Airstrip,
+        BusStation,
+        BusStop,
+        FerryTerminal,
+        Heliport,
+        InternationalAirport,
+        LightRailStation,
+        ParkAndRide,
+        SubwayStation,
+        TaxiStand,
+        TrainStation,
+        TransitDepot,
+        TransitStation,
+        TruckStop,
+        AdministrativeAreaLevel3,
+        AdministrativeAreaLevel4,
+        AdministrativeAreaLevel5,
+        AdministrativeAreaLevel6,
+        AdministrativeAreaLevel7,
+        Archipelago,
+        ColloquialArea,
+        Continent,
+        Establishment,
+        Finance,
+        Floor,
+        Food,
+        GeneralContractor,
+        Geocode,
+        Health,
+        Intersection,
+        Landmark,
+        NaturalFeature,
+        Neighborhood,
+        PlaceOfWorship,
+        PlusCode,
+        PointOfInterest,
+        Political,
+        PostBox,
+        PostalCodePrefix,
+        PostalCodeSuffix,
+        PostalTown,
+        Premise,
+        Room,
+        Route,
+        StreetAddress,
+        StreetNumber,
+        Sublocality,
+        SublocalityLevel1,
+        SublocalityLevel2,
+        SublocalityLevel3,
+        SublocalityLevel4,
+        SublocalityLevel5,
+        Subpremise,
+        TownSquare,
+        EbikeChargingStation,
+        ParkingGarage,
+        ParkingLot,
+        TireShop,
+        TruckDealer,
+        BusinessCenter,
+        CoworkingSpace,
+        Manufacturer,
+        Supplier,
+        TelevisionStudio,
+        ArtMuseum,
+        Castle,
+        Fountain,
+        HistoryMuseum,
+        AcademicDepartment,
+        EducationalInstitution,
+        ResearchInstitute,
+        CityPark,
+        GoKartingVenue,
+        IndoorPlayground,
+        LiveMusicVenue,
+        MiniatureGolfCourse,
+        PaintballCenter,
+        Vineyard,
+        ArgentinianRestaurant,
+        AsianFusionRestaurant,
+        AustralianRestaurant,
+        AustrianRestaurant,
+        BangladeshiRestaurant,
+        BasqueRestaurant,
+        BavarianRestaurant,
+        BeerGarden,
+        BelgianRestaurant,
+        Bistro,
+        Brewery,
+        Brewpub,
+        BritishRestaurant,
+        BurmeseRestaurant,
+        BurritoRestaurant,
+        CajunRestaurant,
+        CakeShop,
+        CalifornianRestaurant,
+        CambodianRestaurant,
+        CantoneseRestaurant,
+        CaribbeanRestaurant,
+        ChickenRestaurant,
+        ChickenWingsRestaurant,
+        ChileanRestaurant,
+        ChineseNoodleRestaurant,
+        CocktailBar,
+        CoffeeRoastery,
+        CoffeeStand,
+        ColombianRestaurant,
+        CroatianRestaurant,
+        CubanRestaurant,
+        CzechRestaurant,
+        DanishRestaurant,
+        DimSumRestaurant,
+        DumplingRestaurant,
+        DutchRestaurant,
+        EasternEuropeanRestaurant,
+        EthiopianRestaurant,
+        EuropeanRestaurant,
+        FalafelRestaurant,
+        FamilyRestaurant,
+        FilipinoRestaurant,
+        FishAndChipsRestaurant,
+        FondueRestaurant,
+        FusionRestaurant,
+        Gastropub,
+        GermanRestaurant,
+        GyroRestaurant,
+        HalalRestaurant,
+        HawaiianRestaurant,
+        HookahBar,
+        HotDogRestaurant,
+        HotDogStand,
+        HotPotRestaurant,
+        HungarianRestaurant,
+        IrishPub,
+        IrishRestaurant,
+        IsraeliRestaurant,
+        JapaneseCurryRestaurant,
+        JapaneseIzakayaRestaurant,
+        KebabShop,
+        KoreanBarbecueRestaurant,
+        LatinAmericanRestaurant,
+        LoungeBar,
+        MalaysianRestaurant,
+        MongolianBarbecueRestaurant,
+        MoroccanRestaurant,
+        NoodleShop,
+        NorthIndianRestaurant,
+        OysterBarRestaurant,
+        PakistaniRestaurant,
+        PastryShop,
+        PersianRestaurant,
+        PeruvianRestaurant,
+        PizzaDelivery,
+        PolishRestaurant,
+        PortugueseRestaurant,
+        RomanianRestaurant,
+        RussianRestaurant,
+        SaladShop,
+        ScandinavianRestaurant,
+        ShawarmaRestaurant,
+        SnackBar,
+        SoulFoodRestaurant,
+        SoupRestaurant,
+        SouthAmericanRestaurant,
+        SouthIndianRestaurant,
+        SouthwesternUsRestaurant,
+        SportsBar,
+        SriLankanRestaurant,
+        SwissRestaurant,
+        TacoRestaurant,
+        TaiwaneseRestaurant,
+        TapasRestaurant,
+        TexMexRestaurant,
+        TibetanRestaurant,
+        TonkatsuRestaurant,
+        UkrainianRestaurant,
+        WesternRestaurant,
+        Winery,
+        YakinikuRestaurant,
+        YakitoriRestaurant,
+        GeneralHospital,
+        MassageSpa,
+        MedicalCenter,
+        MedicalClinic,
+        Island,
+        Lake,
+        MountainPeak,
+        NaturePreserve,
+        River,
+        ScenicSpot,
+        Woods,
+        BuddhistTemple,
+        ShintoShrine,
+        AircraftRentalService,
+        AssociationOrOrganization,
+        ChauffeurService,
+        EmploymentAgency,
+        MarketingConsultant,
+        NonProfitOrganization,
+        PetBoardingService,
+        PetCare,
+        Service,
+        ShippingService,
+        BuildingMaterialsStore,
+        CosmeticsStore,
+        DiscountSupermarket,
+        FarmersMarket,
+        FleaMarket,
+        GardenCenter,
+        GeneralStore,
+        HealthFoodStore,
+        Hypermarket,
+        SportswearStore,
+        TeaStore,
+        ThriftStore,
+        ToyStore,
+        WomensClothingStore,
+        FishingPier,
+        IndoorGolfCourse,
+        RaceCourse,
+        SportsSchool,
+        TennisCourt,
+        BikeSharingStation,
+        Bridge,
+        FerryService,
+        TaxiService,
+        TollStation,
+        TrainTicketOffice,
+        TramStop,
+        TransitStop,
+        TransportationService,
+    ];
+
+    private static readonly Dictionary<string, PlaceLocationTypeAb> KnownByName = BuildKnownByName();
+
+    private static Dictionary<string, PlaceLocationTypeAb> BuildKnownByName()
+    {
+        var map = new Dictionary<string, PlaceLocationTypeAb>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in KnownValues)
+        {
+            map[item.Value] = item;
+            map[item.Value.Replace("_", string.Empty)] = item;
+        }
+        return map;
+    }
+
+    /// <summary>
+    /// Parses a string into a <see cref="PlaceLocationTypeAb"/>, matching known values (snake_case or PascalCase) or accepting custom Google type strings.
+    /// </summary>
+    /// <param name="value">The place type string.</param>
+    /// <param name="result">The parsed place type.</param>
+    /// <returns><c>true</c> if the value is non-empty; otherwise <c>false</c>.</returns>
+    public static bool TryParse(string value, out PlaceLocationTypeAb result)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            result = default;
+            return false;
+        }
+
+        var trimmed = value.Trim();
+        if (KnownByName.TryGetValue(trimmed, out result))
+            return true;
+
+        var normalized = trimmed.Replace("-", string.Empty).Replace("_", string.Empty);
+        if (KnownByName.TryGetValue(normalized, out result))
+            return true;
+
+        result = new PlaceLocationTypeAb(trimmed);
+        return true;
+    }
+
+    /// <summary>
+    /// Implicitly converts a string to a <see cref="PlaceLocationTypeAb"/>.
+    /// </summary>
+    /// <param name="value">The Google Places type string value.</param>
+    public static implicit operator PlaceLocationTypeAb(string value) => new(value);
+
+    /// <summary>
+    /// Implicitly converts a <see cref="PlaceLocationTypeAb"/> to its string value.
+    /// </summary>
+    /// <param name="type">The place location type.</param>
+    public static implicit operator string(PlaceLocationTypeAb type) => type.Value;
+
+    /// <summary>
+    /// Implicitly converts a <see cref="PlaceLocationTypeA"/> to a <see cref="PlaceLocationTypeAb"/>.
+    /// </summary>
+    /// <param name="type">The Table A place location type.</param>
+    public static implicit operator PlaceLocationTypeAb(PlaceLocationTypeA type) => new(type.Value);
+
+    /// <summary>
+    /// Implicitly converts a <see cref="PlaceLocationTypeB"/> to a <see cref="PlaceLocationTypeAb"/>.
+    /// </summary>
+    /// <param name="type">The Table B place location type.</param>
+    public static implicit operator PlaceLocationTypeAb(PlaceLocationTypeB type) => new(type.Value);
+
+    /// <summary>
+    /// Determines whether two <see cref="PlaceLocationTypeAb"/> values are equal.
+    /// </summary>
+    public static bool operator ==(PlaceLocationTypeAb left, PlaceLocationTypeAb right) => left.Equals(right);
+
+    /// <summary>
+    /// Determines whether two <see cref="PlaceLocationTypeAb"/> values are not equal.
+    /// </summary>
+    public static bool operator !=(PlaceLocationTypeAb left, PlaceLocationTypeAb right) => !left.Equals(right);
+
+    /// <inheritdoc />
+    public bool Equals(PlaceLocationTypeAb other) => StringComparer.OrdinalIgnoreCase.Equals(this.Value, other.Value);
+
+    /// <inheritdoc />
+    public override bool Equals(object obj) => obj is PlaceLocationTypeAb other && this.Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => StringComparer.OrdinalIgnoreCase.GetHashCode(this.Value);
+
+    /// <inheritdoc />
+    public override string ToString() => this.Value;
+}
+
+internal sealed class PlaceLocationTypeAbJsonConverter : JsonConverter<PlaceLocationTypeAb>
+{
+    public override PlaceLocationTypeAb Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        if (reader.TokenType == JsonTokenType.Null)
+            return default;
+
+        if (reader.TokenType == JsonTokenType.String)
+        {
+            var str = reader.GetString();
+            if (string.IsNullOrWhiteSpace(str))
+                return default;
+
+            return PlaceLocationTypeAb.TryParse(str, out var parsed) ? parsed : new PlaceLocationTypeAb(str);
+        }
+
+        throw new JsonException($"Unexpected token {reader.TokenType} when parsing PlaceLocationTypeAb.");
+    }
+
+    public override void Write(Utf8JsonWriter writer, PlaceLocationTypeAb value, JsonSerializerOptions options)
+    {
+        if (string.IsNullOrEmpty(value.Value))
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        writer.WriteStringValue(value.Value);
+    }
 }

@@ -22,9 +22,6 @@ public class JsonStringEnumConverterFactory : JsonConverterFactory
             { typeof(Enums.Language), new JsonStringEnumOrDefaultConverter<Enums.Language>() },
             { typeof(Enums.AddressComponentType), new JsonStringEnumOrDefaultConverter<Enums.AddressComponentType>() },
             { typeof(Enums.PlaceLocationType), new JsonStringEnumOrDefaultConverter<Enums.PlaceLocationType>() },
-            { typeof(PlacesNew.Common.Enums.PlaceLocationTypeA), new JsonStringEnumOrDefaultConverter<PlacesNew.Common.Enums.PlaceLocationTypeA>() },
-            { typeof(PlacesNew.Common.Enums.PlaceLocationTypeB), new JsonStringEnumOrDefaultConverter<PlacesNew.Common.Enums.PlaceLocationTypeB>() },
-            { typeof(PlacesNew.Common.Enums.PlaceLocationTypeAb), new JsonStringEnumOrDefaultConverter<PlacesNew.Common.Enums.PlaceLocationTypeAb>() },
             { typeof(Translate.Common.Enums.Language), new JsonStringEnumOrDefaultConverter<Translate.Common.Enums.Language>() }
         };
     }
